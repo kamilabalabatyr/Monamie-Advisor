@@ -32,7 +32,9 @@ SQL_PATH = os.path.join(HERE, "queries.sql")
 AVATAR = os.path.join(HERE, "static", "ami_avatar.png")
 STATIC = "app/static/"  # files in ./static are served here (see .streamlit/config.toml)
 
-st.set_page_config(page_title="MonAmie · Ami beauty advisor", page_icon="🧚", layout="wide")
+if "lang" not in st.session_state:
+    st.session_state.lang = "ru"
+st.set_page_config(page_title=tr("tab_title", st.session_state.lang), page_icon=AVATAR, layout="wide")
 
 ACCENT = "#C2185B"
 st.markdown("""
@@ -92,6 +94,12 @@ h1, h2, h3, .ma-serif {font-family: 'Cormorant Garamond', Georgia, serif !import
 .ma-typing i:nth-child(2) {animation-delay: .15s;} .ma-typing i:nth-child(3) {animation-delay: .3s;}
 @keyframes ma-b {0%, 80%, 100% {transform: translateY(0); opacity: .45;} 40% {transform: translateY(-5px); opacity: 1;}}
 .ma-muted {color: #8A7C90; font-size: .84rem;}
+
+/* language switch and toolbar */
+[data-testid="stAppDeployButton"] {display: none;}
+.st-key-langbar {justify-content: flex-end;}
+.st-key-langbar button {min-height: 34px; padding: 2px 14px; border-radius: 999px; font-size: .8rem; letter-spacing: 1px;}
+.st-key-langbar button[kind="primary"] {background: #22182A; border-color: #22182A;}
 
 /* suggestion chips */
 [data-testid="stBaseButton-pills"] {background: #fff !important; border: 1px solid rgba(170,130,180,.18) !important;
@@ -273,7 +281,9 @@ Rules:
 - You are not a doctor: do not diagnose skin conditions. If the customer describes allergy, irritation, pain or a
   medical condition, say a MonAmie specialist will help and do not recommend products.
 - If important information is missing (skin type or what product they need), ask ONE short question and recommend nothing.
-- End your answer with a separate last line exactly in the form: IDS: <comma-separated product_id numbers> (or IDS: none)."""
+- After the answer add a separate line: NEXT: <3 short follow-up questions the customer may want to ask next,
+  in the reply language, max 5 words each, separated by |>.
+- End with a separate last line exactly in the form: IDS: <comma-separated product_id numbers> (or IDS: none)."""
 
 
 @st.cache_resource(show_spinner=False)
@@ -306,7 +316,7 @@ def available_models(api_key):
 
 
 THINKING_OPTIONS = ({"thinking_level": "minimal"}, {"thinking_budget": 0}, {"thinking_level": "low"}, None)
-IDS_LINE = r"(^|\n)[ \t*_]*IDS\b.*$"
+IDS_LINE = r"(^|\n)[ \t*_]*(NEXT\s*:|IDS\b).*$"  # service lines at the end of the answer
 
 
 def ask_gemini(api_key, model, history, text, candidates, ctx, profile, orders, lang, placeholder=None):
@@ -357,6 +367,9 @@ def ask_gemini(api_key, model, history, text, candidates, ctx, profile, orders, 
     if not out.strip():
         raise last_err or RuntimeError("empty answer from Gemini")
     out = out.strip()
+    nm = re.search(r"NEXT\s*:\s*(.+)", out, flags=re.I)
+    nexts = [x.strip(" *_-\"«»") for x in nm.group(1).split("|")] if nm else []
+    nexts = [x for x in nexts if x and "IDS" not in x.upper()][:3]
     m = re.search(r"IDS\W*([\d,\s]+|none)\W*$", out, flags=re.I)
     ids = [int(x) for x in re.findall(r"\d+", m.group(1))] if m else []
     answer = re.sub(IDS_LINE, "", out, flags=re.I | re.S).strip()
@@ -367,13 +380,13 @@ def ask_gemini(api_key, model, history, text, candidates, ctx, profile, orders, 
         low = answer.lower()
         ids = [int(r.product_id) for r in candidates.itertuples()
                if r.name.lower() in low or display_name(r._asdict(), lang).lower() in low]
-    return answer, ids[:3]
+    return answer, ids[:3], nexts
 
 
 def rule_based_answer(candidates, ctx, lang):
     """Fallback when no API key: template answer from the retrieved products."""
     if not ctx["skin"] and not ctx["concerns"] and not ctx["categories"]:
-        return tr("rb_ask", lang), []
+        return tr("rb_ask", lang), [], tr("suggest", lang)
     top = candidates.head(3)
     lines = [tr("rb_intro", lang, n=len(top))]
     for r in top.itertuples():
@@ -381,18 +394,19 @@ def rule_based_answer(candidates, ctx, lang):
         lines.append(f"• **{display_name(r._asdict(), lang)}** — {kzt(r.price_kzt)}. "
                      f"{tr('rb_for', lang)}: {skins}. {r.key_ingredients}.")
     lines.append(tr("rb_outro", lang))
-    return "\n\n".join(lines), list(top["product_id"].astype(int))
+    return "\n\n".join(lines), list(top["product_id"].astype(int)), tr("follow", lang)
 
 
 # ------------------------------------------------------------------ top bar: wordmark + language
-if "lang" not in st.session_state:
-    st.session_state.lang = "ru"
-top_l, top_r = st.columns([5, 1.2], vertical_alignment="center")
-with top_r:
-    picked = st.segmented_control("Language", list(LANGS), format_func=LANGS.get, key="lang_pick",
-                                  default=st.session_state.lang, label_visibility="collapsed")
-    if picked:
-        st.session_state.lang = picked
+def set_lang(code):
+    st.session_state.lang = code
+
+
+top_l, top_r = st.columns([5, 1.3], vertical_alignment="center")
+with top_r, st.container(key="langbar", horizontal=True, gap="small"):
+    for code, label in LANGS.items():
+        st.button(label, key=f"lang_{code}", on_click=set_lang, args=(code,),
+                  type="primary" if st.session_state.lang == code else "secondary")
 lang = st.session_state.lang
 top_l.markdown('<div class="ma-word">MON AMIE<small>Smart beauty advisor · prototype</small></div>',
                unsafe_allow_html=True)
@@ -403,16 +417,17 @@ customers = q("SELECT c.customer_id, c.name, c.city, s.skin_type FROM Customers 
 labels = {r.customer_id: f"{r.name} · {r.city} · "
           + (f"{skin_label(r.skin_type, lang)}" if r.skin_type else tr("no_profile_short", lang))
           for r in customers.itertuples()}
-PAGES = {"chat": "🧚", "profile": "🧴", "operator": "🎧", "dashboard": "📊", "sql": "🗄️"}
+PAGES = {"chat": ":material/auto_awesome:", "profile": ":material/face_retouching_natural:",
+         "operator": ":material/support_agent:", "dashboard": ":material/insights:", "sql": ":material/database:"}
 
 with st.sidebar:
     st.markdown('<div class="ma-word" style="font-size:1.6rem">MON AMIE<small>Smart beauty advisor</small></div>',
                 unsafe_allow_html=True)
     st.write("")
-    page = st.radio("Page", list(PAGES), format_func=lambda p: f"{PAGES[p]}  {tr('nav_' + p, lang)}",
+    page = st.radio("Page", list(PAGES), format_func=lambda p: f"{PAGES[p]} {tr('nav_' + p, lang)}",
                     label_visibility="collapsed")
     st.divider()
-    cid = st.selectbox(f"👤 {tr('logged_in', lang)}", list(labels.keys()), format_func=lambda i: labels[i],
+    cid = st.selectbox(f":material/person: {tr('logged_in', lang)}", list(labels.keys()), format_func=lambda i: labels[i],
                        index=0, help=tr("login_help", lang))
     st.divider()
     key_default = os.environ.get("GEMINI_API_KEY", "")
@@ -420,7 +435,7 @@ with st.sidebar:
         key_default = key_default or st.secrets.get("GEMINI_API_KEY", "")
     except Exception:
         pass
-    with st.expander(f"⚙️ {tr('ai_settings', lang)}", expanded=not key_default):
+    with st.expander(tr("ai_settings", lang), icon=":material/tune:", expanded=not key_default):
         api_key = st.text_input("Gemini API key", value=key_default, type="password",
                                 help="Free key from aistudio.google.com. Without a key the advisor uses rule-based answers.")
         models = available_models(api_key) if api_key else []
@@ -435,7 +450,7 @@ with st.sidebar:
             st.caption("Diagnostics:")
             for line in st.session_state.ai_debug:
                 st.caption("· " + line)
-    status = ("🟢 " + tr("ai_mode_on", lang)) if api_key else ("🟡 " + tr("ai_mode_off", lang))
+    status = (":green[●] " + tr("ai_mode_on", lang)) if api_key else (":orange[●] " + tr("ai_mode_off", lang))
     st.caption(f"AI: **{status}**")
     if st.session_state.get("ai_used"):
         st.caption(f"Last answer: **{st.session_state.ai_used}**"
@@ -525,12 +540,11 @@ def product_cards(msg_i, pids):
             st.rerun()
 
 
-def use_suggestion():
-    choice = st.session_state.get("suggest_pick")
+def use_suggestion(key):
+    choice = st.session_state.get(key)
     if choice:
         ensure_session()
         st.session_state.messages.append({"role": "user", "content": choice, "time": clock()})
-        st.session_state.suggest_pick = None
 
 
 # ================================================================== PAGE 1: chat with Ami
@@ -561,7 +575,7 @@ if page == "chat":
                 st.caption(tr("no_purchases", lang))
         with st.container(key="side_cart"):
             n = len(st.session_state.cart)
-            st.markdown(f'<div class="ma-side-title">🛍 {tr("cart", lang)} {chips([str(n)]) if n else ""}</div>',
+            st.markdown(f'<div class="ma-side-title">{tr("cart", lang)} {chips([str(n)]) if n else ""}</div>',
                         unsafe_allow_html=True)
             if st.session_state.cart:
                 st.markdown("".join(f'<div class="ma-item"><span>{html.escape(it["name"])}</span><b>{kzt(it["price_kzt"])}</b></div>'
@@ -578,7 +592,7 @@ if page == "chat":
                     run("UPDATE ChatSessions SET purchased = 1 WHERE session_id = ?", (sid,))
                     st.session_state.bought = st.session_state.get("bought", []) + [x["product_id"] for x in st.session_state.cart]
                     st.session_state.cart = []
-                    st.toast(tr("order_placed", lang, oid=oid))
+                    st.toast(tr("order_placed", lang, oid=oid), icon=":material/check_circle:")
                     st.rerun()
             else:
                 st.caption(tr("empty_cart", lang))
@@ -639,26 +653,31 @@ if page == "chat":
                     try:
                         if not api_key:
                             raise RuntimeError("no key")
-                        answer, ids = ask_gemini(api_key, model, st.session_state.messages[:-1], text,
+                        answer, ids, nexts = ask_gemini(api_key, model, st.session_state.messages[:-1], text,
                                                  candidates, ctx, profile, orders, lang, placeholder=box)
                         st.session_state.ai_error = None
                         st.session_state.ai_used = "Gemini"
                     except Exception as e:
-                        answer, ids = rule_based_answer(candidates, ctx, lang)
+                        answer, ids, nexts = rule_based_answer(candidates, ctx, lang)
                         st.session_state.ai_used = "rule-based"
                         if api_key:
                             st.session_state.ai_error = f"{type(e).__name__}: {str(e)[:300]}"
                 st.session_state.ai_seconds = round(time.time() - t0, 1)
                 for pid in ids:
                     run("INSERT INTO Recommendations (session_id, product_id, added_to_cart) VALUES (?,?,0)", (sid, pid))
-                st.session_state.messages.append({"role": "assistant", "content": answer, "products": ids, "time": clock()})
+                st.session_state.messages.append({"role": "assistant", "content": answer, "products": ids,
+                                                  "next": nexts or tr("follow", lang), "time": clock()})
             st.rerun()
 
         if st.session_state.handed_off:
-            st.info("🎧 " + tr("handed_info", lang))
-        elif len(st.session_state.messages) <= 1:
-            st.pills("suggestions", tr("suggest", lang), key="suggest_pick", on_change=use_suggestion,
-                     label_visibility="collapsed")
+            st.info(tr("handed_info", lang), icon=":material/support_agent:")
+        else:  # quick replies under Ami's last answer, like Sephora's AI Beauty Chat
+            last = st.session_state.messages[-1]
+            opts = tr("suggest", lang) if last.get("greet") else last.get("next", [])
+            if last["role"] == "assistant" and opts:
+                key = f"suggest_{len(st.session_state.messages)}"
+                st.pills("suggestions", opts, key=key, on_change=use_suggestion, args=(key,),
+                         label_visibility="collapsed")
 
         text = st.chat_input(tr("placeholder", lang), disabled=st.session_state.handed_off)
         st.markdown(f'<div class="ma-disclaimer">{tr("disclaimer", lang)}</div>', unsafe_allow_html=True)
