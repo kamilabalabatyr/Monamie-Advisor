@@ -1,0 +1,142 @@
+cat|brand|title_ru|name|price|old_price|img|skin|concerns
+cleanser|EVA MOSAIC|Влажные салфетки для снятия макияжа|Micellar Water Makeup Remover Wipes|617|950|c93/c9314b2fad9bbd43f43d01c382ade3c9.jpg|all|pores
+cleanser|EVA MOSAIC|Гель для умывания для комбинированной и жирной кожи|Cleansing Gel For Combination and Oily Skin|1982|3050|74f/74f03b550b26af7e94477bb3e664cdf7.jpg|oily,combination|acne,pores
+cleanser|ПРОПЕЛЛЕР|Гель для умывания от прыщей|Turbo Active Acne-Fighting Facial Cleansing Gel|2465||737/737cc8c4b1e18fa95f55737a74519c64.jpg|oily|acne,pores
+cleanser|EVA MOSAIC|Очищающий тоник для любого типа кожи|Cleansing Toner For All Skin Types|1982|3050|a11/a1195c6082241e25383acf7f33df6c0c.jpg|all|dryness
+cleanser|ПРОПЕЛЛЕР|Салициловый лосьон от прыщей|Immuno Salicylic Acne Lotion for Sensitive Skin|1820|||oily,sensitive|acne,redness,pores
+cleanser|ПРОПЕЛЛЕР|Мицеллярный лосьон для проблемной кожи|Anti Acne Micellar Lotion|1360||a54/a54ab72b4931204925324e3513d6d4e7.jpg|oily|acne,pores
+cleanser|ПРОПЕЛЛЕР|Антиугревой мицеллярный лосьон|Anti-Acne Micellar Lotion|1705||3bd/3bdd1953fde3ff73251cb5e0df79f89b.jpg|oily,combination|acne,pores
+cleanser|ПРОПЕЛЛЕР|Очищающие полоски для носа|Classic Nose Pore Strips|2120||d7d/d7dba673a10d0e7b1c9452df117d5808.jpg|oily|pores
+cleanser|ПРОПЕЛЛЕР|Мягкий гель для умывания с антиугревым комплексом|Immuno Gentle Cleansing Gel|2580||409/409a3acddb47caada6a425a45c18d7fd.jpg|oily,sensitive|acne,redness,pores
+cleanser|ПРОПЕЛЛЕР|Салициловая пилинг скатка для лица|Immuno Salicylic Peeling Roll 2in1|2580|||oily,sensitive|acne,pigmentation
+cleanser|ПРОПЕЛЛЕР|Гель 3 в 1 от прыщей|Turbo Active 3-in-1 Acne Gel|3920||722/7229ac4b72c24f84933f308e315a6c7e.jpg|oily|acne,pores
+cleanser|ПРОПЕЛЛЕР|Лосьон от прыщей|Turbo Active Acne Lotion|1820||d93/d932e83a5f3d56372d1045c7069dccca.jpg|oily|acne,pores
+cleanser|GARNIER|Мицеллярная очищающая вода 3в1|Skin Naturals 3-in-1 Micellar Water for All Skin Types|1900|2000|67d/67d0da3eac26054cd9474e21e1811df2.jpg|all|redness
+cleanser|DIOR|Очищающий мусс для лица|Prestige La Mousse Micellaire|65050||690/69027bb3d2d5588afc08b720670d742d.jpg|all|dullness
+cleanser|GARNIER|Мицеллярный гель для умывания|Micellar Gel Face Wash Sensitive Skin|2850|3000|43b/43bac295915f2bf268076d0959881beb.jpg|sensitive|redness,pores
+cleanser|KORA|Гидрофильное масло|Hydrophilic Cleansing Oil|5545||26c/26cff8b6eb3bbd70daf67c883f5b14f7.jpg|all|dryness
+moisturiser|DR.ALTHEA|Успокаивающий барьерный крем с церамидами|147 Barrier Cream|13585|14300|66d/66dd6120d577e805d92d415732dec9ad.jpg|dry,sensitive|dryness,redness
+moisturiser|DR.ALTHEA|Увлажняющий желе-мист|Aqua Marine Jelly Mist|10260|10800|f59/f5958025126298e9cff36d3908d84a38.jpg|all|dryness,dullness
+mask|PAX MOLY|Маска для лица с PDRN|PDRN Renewal Mask Pack|720|800|14f/14fe42a4c72b58af778961a4b7117e30.jpg|all|dryness,ageing,dullness
+cleanser|EVA MOSAIC|Матирующий тоник для комбинированной и жирной кожи|Mattifying Toner|2067|3180|113/1133888f76ac954bb55ec1a4a412557c.jpg|oily,combination|pores
+serum|PAX MOLY|Увлажняющая эссенция для лица|Dr.jk Vitamin B5 Hyaluronic 97 Facial Essence|9600|12000|b1a/b1ae26dfbfe4cbb35febe61d29ea99b0.jpg|dry,sensitive|dryness,redness
+serum|PAX MOLY|Сыворотка для лица с ниацинамидом и гиалуроновой кислотой|Niacinamide 5% + Hyaluronic Acid 5% AC Serum|5850|7800|703/70343381bcc753464ed20983689f3439.jpg|oily,combination|dryness,acne,pores
+serum|COLLISTAR|Сыворотка для лица с витамином С|Attivi Puri Drops In Cream Vitamin C|24900|41500|f33/f3396741718f7c98c9a65dab9a7f9f2b.jpg|all|pigmentation,dullness
+serum|PAX MOLY|Успокаивающая сыворотка для лица с центеллой|Fast Comfort 5X Plus Cica Madeca Serum|7125|9500|219/2199e689ddc74764b5b3eedad0453dc0.jpg|sensitive|acne,redness
+serum|PAX MOLY|Восстанавливающая сыворотка с пептидами|Peptide PDRN Revitalizing Firming Serum|7125|9500|090/090e69619c4df722a547eaa4d84259da.jpg|all|ageing,dryness
+serum|COLLISTAR|Сыворотка для лица с гиалуроновой кислотой|Attivi Puri Drops In Cream Hyaluronic Acid Serum|24900|41500|01e/01e55cb3d3f3fb424710336d6ced3f77.jpg|dry|dryness
+moisturiser|NOVOSVIT|Интенсивный увлажняющий крем для лица|Intensive Moisturizing Face Cream with Urea|1895||a39/a39b3b8ab19b897c68884b38000c35bb.jpg|dry|dryness
+moisturiser|CLINIQUE|Увлажняющий лосьон|Dramatically Different Moisturizing Lotion Limited Edition|25800|43000|cc7/cc779aeab49c46acf92f6b80e01494d5.jpg|dry,combination|dryness
+moisturiser|NOVOSVIT|Увлажняющий гель для лица|Concentrate Aqua Hyaluronic Acid & Collagen Gel|2660||e76/e7682cb8017c729b13f17ac75d346752.jpg|all|dryness,ageing
+serum|NOVOSVIT|Гель-бустер «Витамины для лица»|Micro Capsules Facial Gel Booster|4570||489/4899f1ffb981cb05fbeccac426288425.jpg|all|dullness
+moisturiser|HOLIKA HOLIKA|Осветляющий крем для лица|Gold Kiwi Vita C Plus Brightening Cream|12065|12700|52f/52ffe5d2cf55dc044250955bae314846.jpg|all|pigmentation,dullness
+moisturiser|SATI TALANA|Крем с ниацинамидом день-ночь 2 в 1|Young Blue Niacinamide Night-Day 2-in-1|9630||336/3360e0a27881e4a9f892814f572d8587.jpg|oily,combination|pigmentation,pores
+moisturiser|NOVOSVIT|Крем для лица с ретинолом|Retinol Face Cream|4100||2fb/2fbb592e592c4515f91095022b735454.jpg|all|ageing
+serum|PAX MOLY|Сыворотка для лица с витамином С и коллагеном|Vitamin C + Collagen 5% AC Serum|5850|7800|e32/e32d24aa7c658cedf9168ecaf71a81ce.jpg|all|ageing,pigmentation,dullness
+serum|COLLISTAR|Сыворотка для лица с коллагеном|Attivi Puri Drops In Cream Collagen Serum|24900|41500|57b/57bdb04471ff30c94139eebb3f74d1ee.jpg|all|ageing
+serum|COLLISTAR|Сыворотка для лица с мультипептидами|Attivi Puri Drops In Cream Multipeptides|24900|41500|761/76185f845d6b970b44145a88a2c9e286.jpg|all|ageing
+serum|COLLISTAR|Уплотняющая эссенция для лица|Unica Even Finish Redensifying Essence|23340|38900|33f/33f2c32fc157445a31a765658ec9966f.jpg|all|ageing,dullness
+moisturiser|CHANEL|Антивозрастной крем для лица и шеи|Le Lift Crème|104400||330/330889817a51e6a88d412dff188d2f73.jpg|all|ageing
+moisturiser|CHANEL|Антивозрастной флюид для лица и шеи|Le Lift Fluide|104400||01a/01ad22ca287ab65078ae833c32c6eb6a.jpg|all|ageing
+moisturiser|NOVOSVIT|Интенсивный ночной крем для лица|Snail Repair Gel Trap Intensive Night Cream|4320||963/96310d52c051f46dec36e65d2c5b0361.jpg|all|dryness,ageing
+serum|ARENCIA|Сыворотка-бустер от морщин с ретиналем|Retinal Booster Shot|8600||af0/af0b5d89abf585ada2d5b903d97a37a9.jpg|all|ageing,pores
+serum|ARENCIA|Сыворотка-бустер от пигментации с витамином C|Vitamin C Booster Shot|8600||285/2855c6b361314ac00e235a11ebdbb482.jpg|all|pigmentation,dullness
+moisturiser|NOVOSVIT|Лифтинг крем для подбородка и шеи|Chin & Neck Lifting Cream|3425||48e/48eb08551d673d52907c579341b4b1cf.jpg|all|ageing
+serum|NOVOSVIT|Омолаживающее масло-эликсир для лица и шеи|Concentrate Beauty Oil|3535||083/0835d3f754bacdb8626f25c68e92f4d8.jpg|dry|dryness,ageing
+serum|KORA|Крем-сыворотка для лица с эффектом ботокса|Age Protection Botulolike Face Cream-Serum|9285||c41/c41f66f1f6dab3d653890c7856caccf4.jpg|all|ageing
+cleanser|KORA|Тоник-биостимулятор с коллагеном и аминокислотами|Anti-Age Biostimulator Facial Tonic|5545||0c4/0c484b48ae938c08104e5bb0b07c6d69.jpg|all|ageing
+moisturiser|NOVOSVIT|Гиалуроновое ночное желе для лица|AquaBoost Hyaluronic Night Face Jelly|2965||17c/17cf4ac95714c1ac7c17e01ed7a48041.jpg|all|dryness
+serum|ARENCIA|Сыворотка-бустер для упругости с PDRN и пептидами|PDRN Booster Shot|8600||6d0/6d0dc64305b87a6c179adf77a592cadb.jpg|all|ageing,pores
+serum|PAX MOLY|Сыворотка для сияния кожи лица|Blemish Care Vitamin C 15% + Vitamin B5 5% Face Serum|7125|9500|6c4/6c46a54b022e372bd33dd8f70a15b97d.jpg|all|pigmentation,dullness,acne
+serum|DR.ALTHEA|Антиоксидантная сыворотка для лица|Gentle Vitamin C Face Serum|10545|11100|1b2/1b269e3a6e7588cf3c7a5b930b2d8922.jpg|sensitive|pigmentation,dullness
+serum|PAX MOLY|Сыворотка для проблемной кожи лица|Trouble Relief Niacinamide 15% + Zinc 5% Face Serum|7125|9500|b9c/b9ca318ffc35054016ad140e448cbf45.jpg|oily|acne,pores
+serum|HOLIKA HOLIKA|Осветляющая сыворотка для лица|Gold Kiwi Vita C+ Brightening Serum|9536|11920|f39/f392b5fea8de5c06401407639a1c0396.jpg|all|pigmentation,dullness
+moisturiser|ANUA|Восстанавливающий крем с церамидами и пантенолом|3 Ceramide Panthenol Moisture Barrier Cream|13300|14000|ccd/ccd0205738e20dc680ce8edf67daa683.jpg|dry,sensitive|dryness,redness
+serum|YEPPDA|Спот-гель для проблемной кожи лица|AHA-BHA-PHA Spot Gel|2650|2790|5bb/5bbf3a1b0dd530f57fa98b12bd05dcdb.jpg|oily,sensitive|acne,redness
+serum|ANUA|Сыворотка для лица с ниацинамидом и транексамовой кислотой|Niacinamide 10% + Txa 4% Serum|15295|16100|82c/82c7f3ec9f176522f009b9ff5d2c8944.jpg|all|pigmentation,dullness
+serum|SKIN1004|Ампульная сыворотка для сужения пор|Madagascar Centella Poremizing Fresh Ampoule|10355|10900|c5b/c5bb47d34e486f1117334b679f7c182b.jpeg|oily,combination|pores
+serum|DR.ALTHEA|Успокаивающие пэды для лица с центеллой и цинком|Stretchfit Calming Pad|9310|9800|95f/95f4558767234b7272c7062a24152a86.jpg|sensitive|redness,acne
+moisturiser|MEDICUBE|Капсульный осветляющий крем с витамином С|Deep Vita C Capsule Cream|17955|18900|bcc/bcc43e41b5be2866a5a337bc450900a5.jpg|all|pigmentation,dullness
+serum|MEDICUBE|Интенсивная ампула с микроиглами для сужения пор|Zero One Day Exosome Shot Pore Serum 7500|16625|17500|a15/a1581f0caa6ec2b9814dc8111c9cd991.jpg|oily,combination|pores
+serum|PUPA|Сыворотка для лица против пигментации|Spot The Difference Concentrated Anti-Dark Spot Serum|9300|15500|a43/a43a2cc64bb4ccd6c6b1e3a54999dcae.jpg|all|pigmentation
+serum|PUPA|Себорегулирующая сыворотка|Anti-Imperfection Hero Serum Sebo-Regulateur|8220|13700|ce3/ce3699ad30b1115e041332ba2f608b7a.jpg|oily|acne,pores
+serum|NEEDLY|Тонизирующая сыворотка для сияния|Vita C Glow Toning Ampoule|9120|9600|cb8/cb87d8daea09b51c53db6c1ffe6720e4.jpg|all|dullness,pigmentation
+moisturiser|CELRANICO|Отшелушивающий крем с салициловой кислотой|Exfoliating Cream Salicylic Acid|8700|14500|db4/db4c49dfe0a4570703af9a60a8a85847.jpg|oily,combination|acne,pores
+serum|MEDICUBE|Деликатная ампула с микроиглами для сужения пор|Zero One Day Exosome Shot Pore Serum 2000|17290|18200|e3d/e3d25733667c1fe48b7a58c7f0dd322d.jpg|all|pores
+mask|PAX MOLY|Маска для лица с гиалуроновой кислотой|Real Hyaluronic Acid Mask Pack|640|800|ee3/ee3bb008244784cb31f5b6a63a81b30a.jpg|dry|dryness
+mask|PAX MOLY|Маска для лица с AHA+BHA кислотами|AHA+BHA Glow Mask Pack|720|800|3a7/3a75505e3f99217be489a8d582425c99.jpg|oily,combination|dullness,pores
+mask|PAX MOLY|Маска для лица с витаминами B и E|Vitamin B+E Be Glow Mask Pack|720|800|ce3/ce3a5fd660776ae8082292ea18c76f6e.jpg|all|dullness
+mask|PAX MOLY|Маска для лица с муцином улитки|Real Snail Mask Pack|720|800|42e/42e276407028c82f8150885399d82900.jpg|all|dryness
+mask|PAX MOLY|Питательная маска для лица с экстрактом оливы|Real Olive Mask Pack|720|800|642/642fa9d896ec5fb13b80005bc87fcb32.jpg|dry|dryness
+mask|PAX MOLY|Маска для лица с коллагеном|Real Collagen Mask Pack|720|800|da4/da4f9e7023af0ba8ce27f3a02cbe9502.jpg|all|ageing
+mask|PAX MOLY|Маска для лица с коллоидным золотом|Real Gold Mask Pack|720|800|2b0/2b0c92307b6fbbf0818a0ebad2a3565a.jpg|all|dullness
+mask|MEDICUBE|Охлаждающая тканевая маска для сужения пор|Zero Pore Cooling Mask|2375|2500|f2f/f2f2581041fd5a35bd180758d6633f95.jpg|oily,combination|pores
+mask|PAX MOLY|Маска для лица с экстрактом огурца|Real Cucumber Mask Pack|720|800|9e5/9e55762f7910ac58fbfc907a5ffb5f37.jpg|all|redness
+mask|PAX MOLY|Маска для лица с авокадо|Real Avocado Mask Pack|720|800|ba9/ba90cd2bfd8a81cad44570e86807a2a3.jpg|dry|dryness
+mask|PAX MOLY|Питательная маска для лица с аргановым маслом|Real Argan Mask Pack|720|800|593/59369776cc553c8b449fd0f20b2e2c5e.jpg|dry|dryness
+mask|PAX MOLY|Маска для лица с зелёным чаем|Real Green Tea Mask Pack|720|800|5da/5daa92acdb5e9c79a1f670f8da55e838.jpg|oily,combination|pores
+mask|PAX MOLY|Маска для лица с витамином B7|Biotin Vitamin B7 Mask Pack|720|800|5fa/5fa7ef091f82dda1882bd708afe36cae.jpg|all|dullness
+eye|PUREDERM|Патчи для глаз с чёрным бамбуком|Black Bamboo Under Eye Mask|1710|1900|e1d/e1d36602e1b47dfed5c152c2eaebc541.jpg|all|dullness
+eye|PUREDERM|Патчи для кожи вокруг глаз|Biome Energizing Under Eye Mask|1710|1900|f94/f94d107e2f7200553aed27e73c590e5f.jpg|all|dullness
+mask|VT COSMETICS|Гидрогелевая маска для упругости кожи с PDRN|PDRN Hydrogel Mask|2755|2900|745/74556a12d10deaec4da68eb89df9682f.jpg|all|ageing
+eye|DR.ALTHEA|Крем-роллер для кожи вокруг глаз с ретинолом|Retinol Flat Iron Eye Roller|10355|10900|106/106f94aacbc84f99db8324d52cf813af.jpg|all|ageing
+eye|NOVOSVIT|Крем-гель для кожи вокруг глаз с ретинолом|Retinol Eye Cream-Gel|3280||e76/e76a85595fef3c6c2fe7ae474c89d1c9.jpg|all|ageing
+eye|COLLISTAR|Уплотняющий крем вокруг глаз|Unica Redensifying Depuffing Eye Contour Cream|24120|40200|72d/72dd558695790462a05c064d8beff138.jpg|all|ageing
+eye|NOVOSVIT|Крем-филлер для кожи вокруг глаз|AquaFiller Hyaluronic Eye Contour Filler Cream|2200||245/2454a001267cdd6b0d69eab6c480d8b0.jpg|all|dryness,ageing
+eye|ANUA|Тонизирующий крем для век с ретинолом и кофеином|Retinol 0.1 Caffeine Revitalizing Eye Cream|13585|14300|4de/4de0abeb65c4e1e465e098461929a5bd.jpg|all|ageing,dullness
+eye|ARENCIA|Гидрогелевые патчи для век с ретиналем и коллагеном|Retinal Boosting Eye Mask|8600||e5d/e5d5394a1d5e453419f737e4b061b329.jpg|all|ageing
+eye|SHISEIDO|Лифтинг-крем для кожи вокруг глаз|Vital Perfection Uplifting and Firming Advanced Eye Cream|50635|77900|556/55639781aa67d5a19e47a8aef750f818.jpg|all|ageing
+eye|NOVOSVIT|Крем-гель для кожи вокруг глаз с муцином улитки|Snail Repair Aqua Keep Smoothing Eye Cream-Gel|2775||87d/87d10beb3a837eb4d3fb57e3b819b19b.jpg|all|dryness
+eye|NOVOSVIT|Ламеллярный крем для кожи вокруг глаз|La Mellar Eye Cream|4190||496/4968ff08699dcce316a7e35ab31b5ea7.jpg|dry,sensitive|dryness
+eye|VT COSMETICS|Массажный крем для кожи вокруг глаз с PDRN и золотом|PDRN Reedle Shot Eye Lifter|15865|16700|bf2/bf26cfa40fab52f6d72ca3a795185643.jpg|all|ageing
+eye|KORA|Крем-гель для век с маслом ши против отёков|Eye Cream-Gel with Shea Butter|6880||c29/c29c57ebb5d52200200d20ac272fad01.jpg|all|dullness
+eye|BEAUTY ASSISTANT|Моделирующие патчи с охлаждающим эффектом|SOS Perfector Cryo Eye Mask|4275|4500|dd4/dd4952df86c04d13a8be7fa091ef3566.jpg|all|dullness
+eye|CHANEL|Крем для разглаживания и упругости кожи вокруг глаз|Le Lift Crème Yeux|58400||2a3/2a33df30da20b7964998d2b7705c23ef.jpg|all|ageing
+eye|AXIS-Y|Сыворотка для глаз с коллагеном и пептидами|Vegan Collagen Eye Serum|8930|9400|b20/b20f16a2111703669fc71345c6b5a880.jpg|all|ageing
+eye|BIOTHERM|Увлажняющий крем для кожи вокруг глаз|Aquasource Eye|13860|23100|9a8/9a8af25c6abe58db06301daba596d34b.jpg|all|dryness
+eye|ESTÉE LAUDER|Гель-крем для кожи вокруг глаз|Advanced Night Repair Eye Gel-Crème|9350|18700|51b/51bd1b3284b05262c13b6fc97492d169.jpg|all|ageing,dullness
+lips|PALMER'S|Бальзам для губ SPF15|Ultra Moisturizing Lip Balm SPF15|1080|1800|1ba/1ba48180334684f8fbb12965191ed9b5.jpg|all|dryness
+lips|PALMER'S|Стик с маслом какао и витамином Е|Swivel Stick|1692|2820|e81/e810062a75d4a89ba689feaff750723b.jpg|all|dryness
+lips|GOSH|Ночная маска для губ|Skin Care Overnight Lip Mask|3060|10200|a3f/a3fb47b995080215cd3fc9a2d452816b.jpg|all|dryness
+lips|COLLISTAR|Средство для губ против морщин|Rigenera AW Plumping Lip Treatment|19080|31800|a8f/a8f4f91e1ef652e516ca3cab81e08090.jpg|all|ageing
+lips|PUPA|Ночная питательная маска для губ|Pleasure Lip Night Mask|8040|13400|ff0/ff08d869ae8b30323bf534f11c99b94f.jpg|all|dryness
+lips|CHANEL|Питательный бальзам для губ|Hydra Beauty Nutrition|24600||f05/f05e91e6e872ca51ef388a9dc9fba605.jpg|all|dryness
+lips|CHANEL|Сыворотка для губ, увлажнение и упругость|Hydra Beauty Micro Serum Lèvres|36900||2d4/2d4fefb1f3685c3d111f25ee8d8b9299.jpg|all|dryness,ageing
+lips|CHANEL|Уход для губ и контура: упругость и объём|Le Lift Soin Lèvres Et Contours|53400||666/666e8d97225a940b1ece1ac7d609f9cf.jpg|all|ageing
+lips|GUERLAIN|Бальзам для губ|Superlips|12120|20200|527/527f1b84111cf4b27ffab0ca882cf7f7.jpg|all|dryness
+lips|SOLOMEYA|Скраб и маска для губ 2-в-1|2-in-1 Scrub and Lip Mask|5730|6032|9f4/9f4a8a248e7d19b1ad4b1fbf51f3455f.jpg|all|dryness
+lips|LA MER|Скраб для губ|The Lip Polish|40800|54400|04c/04c7dae961e4f36f8ff3297f575091f8.jpg|all|dryness
+lips|NINELLE|Деликатный пилинг для губ|Uno Soft Lip Peeling|4245|4717|0e7/0e751b0d4423f55c1b79d95b2ee47068.jpg|all|dryness
+lips|MIXIT|Скраб для губ|Honey Lip Scrub|3388|3765|429/42997516e3f47453cd4c6ea7e5c3453f.jpg|all|dryness
+lips|NAJ OLEARI|Скраб для губ|Sugar Lip Scrub|8400|12000|87c/87c12774ab4c959648c00473843cae2d.jpg|all|dryness
+lips|DOLCE&GABBANA|Скраб для губ|Nouri Lip Berry Scrub|18000|30000|54f/54fa298a1437242f62945edc48c45ec3.jpg|all|dryness
+lips|WELEDA|Питательный бальзам для губ|Skin Food Lip Butter|5035|5300|850/85069dc56ce2f3fce2880c7c84a9133a.jpg|all|dryness
+sunscreen|AVENE|Солнцезащитный флюид SPF50+|Intense Protect SPF50+ Ultra-Protection Fluid|13585|14300|8c5/8c566bb50f60380822f7f8036d583830.jpg|all|pigmentation
+sunscreen|VICHY|Солнцезащитное увлажняющее масло SPF50+|Capital Soleil Cell Protect Invisible Oil SPF50+|15675|20900|dbc/dbc0b029d63f714edaba28246c849473.jpeg|dry|dryness
+sunscreen|AVENE|Солнцезащитный крем для сухой кожи SPF50+|Sun Cream SPF 50+ Sensitive and Dry Skin|9690|10200|0da/0daea714f8c0bd4d713c9fd61b22a4b0.jpg|dry,sensitive|dryness,redness
+sunscreen|URIAGE|Крем для лица и тела с минеральными фильтрами SPF50+|Bariésun Mineral Cream SPF50+|18287|19250|068/068dd901870030473da30e73bfdc27c0.jpg|sensitive|redness
+sunscreen|URIAGE|Сухой спрей для лица и тела SPF50+|Bariésun Moisturising Dry Mist SPF50+|21080|22190|c9d/c9dba20693a970e0943cb0de36cdb990.png|all|dryness
+sunscreen|URIAGE|Дневной депигментирующий уход SPF50|Depiderm Anti-Brown Spot Daytime Care SPF 50|25289|26620|a74/a7467654ef7fd509fec394d031121f22.jpg|all|pigmentation
+sunscreen|URIAGE|Эмульсия для защиты от солнца SPF50+|Bariésun 100 Extreme Protective Fluid SPF50+|17027|17924|ffb/ffb607c6618cff94ff1c7f205434d6a0.jpg|sensitive|pigmentation
+sunscreen|URIAGE|Увлажняющий крем для лица без аромата SPF50+|Bariésun Moisturizing Face Sunscreen SPF50+|14810|15590|c4a/c4a706b3520e34408820d8b34e20d106.jpg|dry,sensitive|dryness
+sunscreen|URIAGE|Солнцезащитный крем против покраснений SPF30|Roséliane Anti-Redness Cream SPF30|15209|16010|9ba/9baf2081772e6ac69db40c2be69e58c7.jpg|sensitive|redness
+sunscreen|URIAGE|Увлажняющий солнцезащитный крем SPF20|Light Water Cream SPF20|15646|16470|bc6/bc65717b1ea5ea233bb32526a984e863.jpg|all|dryness
+sunscreen|URIAGE|Солнцезащитный флюид для комбинированной и жирной кожи SPF50+|Hyséac Fluid SPF50+|12977|13660|782/782cda4296d170df154ffd94aa572e9a.jpg|oily,combination|acne,pores
+sunscreen|LA ROCHE-POSAY|Лёгкий солнцезащитный флюид для лица SPF50+|Anthelios UVAIR Serum Sunscreen SPF50+|11400|15200|a02/a02405749a7fa8aa2e47939cc0ccd70c.jpg|all|pigmentation
+sunscreen|BIODERMA|Солнцезащитное молочко без отдушек SPF50+|Photoderm Milk Ultra SPF50+ Fragrance Free|11925|15900|42b/42bd1aa8ffc2282bbe72f93d10f36aef.jpg|sensitive|redness
+sunscreen|BIODERMA|Солнцезащитная эмульсия с тоном SPF100|Photoderm Max Fluide Light SPF100|9675|12900|ac6/ac6b6543f07fb8919a39613ab746ecab.jpg|sensitive|pigmentation
+cleanser|BIODERMA|Дуопак очищающих гелей для жирной кожи|Sebium Gel Moussant Duet|16762|22350|b23/b231610eab8c5fbb70cd460bb8eee770.jpg|oily,combination|acne,pores
+eye|LA ROCHE-POSAY|Крем для кожи вокруг глаз против пигментации и морщин|Mela B3 Eyes Intensive Dark Circles Corrector|14475|19300|bc2/bc2112c49cdd31f0a470ef5478e4646b.jpeg|all|ageing,pigmentation
+cleanser|LA ROCHE-POSAY|Очищающий гель для сужения пор и матирования|Effaclar Supramolecular Gel|9900|13200|8b5/8b5a8ceb9e57de7e904f00d0d7800ca7.jpeg|oily|acne,pores
+moisturiser|LA ROCHE-POSAY|Увлажняющий матирующий крем для сужения пор|Effaclar Supramolecular Cream|10575|14100|48f/48faa10b61442f3d559493b759033cee.jpeg|oily,combination|pores,acne
+serum|LA ROCHE-POSAY|Спрей-контроль жирного блеска|Serozinc Spray|7050|9400|dec/dec06fbafd4b2f44d8853e9de779bf02.jpeg|oily|pores
+serum|LA ROCHE-POSAY|Сыворотка против пигментации и морщин|Mela B3 Double Dose Intensive Treatment|23925|31900|b4c/b4c27d45e5629f988267daf74339b6ed.jpeg|all|pigmentation,ageing
+cleanser|BIODERMA|Мицеллярная вода|Sensibio H2O Micellar Water Makeup Remover|3375|4500|d2e/d2e5b35635504ad55d672b086c084679.jpg|sensitive|redness
+serum|AVENE|Термальная вода-аэрозоль|Thermal Water Spray|2375|2500|484/4840eba38ad29b0f90804567da0acd41.jpg|sensitive|redness
+lips|AVENE|Бальзам для губ с колд-кремом|Cold Cream Nourishing Lip Balm|3230|3400|47d/47d4df1df53cccf3b3e44f7835cbbcfd.jpg|all|dryness
+cleanser|BIODERMA|Очищающий гель для комбинированной и жирной кожи|Sebium Gel Moussant|11175|14900|cf7/cf753185606e13cdea8409f6f3dd55da.jpg|oily,combination|acne,pores
+cleanser|BIODERMA|Мицеллярная вода для чувствительной кожи 500 мл|Sensibio H2O|11250|15000|78d/78da072bbe12f892c33cd6b0e4a09939.jpg|sensitive|redness
+moisturiser|BIODERMA|Лёгкий крем для чувствительной кожи|Sensibio Defensive|7050|9400|b7a/b7a95e14223fab0b54fe126143e1f429.jpg|sensitive|redness,dryness
+cleanser|AVENE|Пенка для нормальной и комбинированной кожи|Cleansing Foam Normal To Combination Skin|8930|9400|98c/98cd98cc96596a0e1391644c4496b285.jpg|normal,combination|pores
+moisturiser|URIAGE|Восстанавливающий гель-крем с цикой|Bariéderm Cica Daily Gel-Cream|18914|19910|fd6/fd6eb8bc53021df9554e0435190288d3.jpg|sensitive|redness
+serum|URIAGE|Сыворотка против видимых покраснений|Roséliane Redness Neutralizing Smoothing Serum|22705|23900|209/2090b94127db4f4f55552487bf97cca6.jpg|sensitive|redness

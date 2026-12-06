@@ -10,20 +10,23 @@ catalogue, and hands allergy or irritation questions to a human operator.
 | File | What it is |
 | --- | --- |
 | `app.py` | Streamlit web app (5 pages) |
+| `i18n.py` | Interface texts in Kazakh, Russian and English |
+| `static/` | Ami the fairy: banner video, poster and chat avatar |
+| `data_source/monamie_catalog.psv` | Real MonAmie catalogue (141 skincare products, prices, photos), collected from monamie.kz |
 | `generate_data.py` | Creates `monamie.db` and the CSV files with a fixed seed |
 | `monamie.db` | SQLite database, 8 tables (same as the ERD) |
 | `data/*.csv` | The same tables as CSV (for Excel / the report) |
 | `queries.sql` | 8 SQL queries that answer business questions |
 
-Dataset size: 120 products, 220 customers, 150 skin profiles, 441 orders, 693 order items,
-320 chat sessions, 562 recommendations, 51 hand-offs.
+Dataset size: 141 real products, 220 customers, 158 skin profiles, 445 orders, 720 order items,
+320 chat sessions, 575 recommendations, 40 hand-offs.
 
 **Data note for the report:** customers, orders and chats are synthetic (generated, no real people).
-The product catalogue is an illustrative sample modelled on a cosmetics retailer; prices are approximate.
+The product catalogue is real: 141 skincare products from monamie.kz (names, prices, discounts, photos, December 6, 2026). Stock levels and skin-type tags are set for the prototype. Product photos load from monamie.kz, so the app needs internet.
 
 ## Working features (for the demo)
 
-1. **AI Beauty Advisor** — chat in Russian, Kazakh or English (with a Gemini key; rule-based mode answers in Russian); recommends products with an "Add to cart" button.
+1. **Ami, the AI beauty advisor** — a fairy mascot greets the customer in a video banner; the chat recommends real MonAmie products as cards with photo, price, discount and a "В корзину" button. Interface and answers in **KZ / RU / EN** (switcher at the top right).
 2. **Checkout from the chat** — creates a real order (channel `website`) and marks the consultation as converted.
 3. **Hand-off to a human** — words like "аллергия", "жжение", "раздражение", "оператор" stop the AI and send the chat with a summary to the **Operator queue**.
 4. **My skin profile** — form with a separate consent checkbox; the advisor uses it immediately.
@@ -45,6 +48,9 @@ The product catalogue is an illustrative sample modelled on a cosmetics retailer
 4. **Turn on the real AI (free):** get a key at https://aistudio.google.com → "Get API key",
    paste it into **Gemini API key** in the left sidebar. Without a key the app still works in rule-based mode.
    To avoid pasting it every time: `export GEMINI_API_KEY="your-key"` before step 3.
+
+**Product photos offline (recommended before the defence):** `python3 download_images.py` saves all photos
+into `static/products/`; the app then uses the local copies and does not need monamie.kz.
 
 To reset all data to the original state: `python3 generate_data.py`.
 

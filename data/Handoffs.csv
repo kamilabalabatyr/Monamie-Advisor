@@ -1,52 +1,41 @@
 handoff_id,session_id,reason,summary,operator,created_at
-1,2,customer asked for a person,Customer Saule Serikova (dry skin): customer asked for a person.,Operator 2,2026-10-25 23:41
-2,5,allergy question,Customer Zarina Ospanova (no profile skin): allergy question.,Operator 5,2026-11-23 13:32
-3,7,skin irritation,Customer Aliya Kenzhebekova (sensitive skin): skin irritation.,Operator 1,2026-11-15 21:03
-4,10,customer asked for a person,Customer Nurdana Kenzhebekova (no profile skin): customer asked for a person.,Operator 2,2026-11-01 18:22
-5,13,allergy question,Customer Madina Akhmetova (dry skin): allergy question.,Operator 1,2026-11-05 23:03
-6,15,order or delivery issue,Customer Assem Abenova (oily skin): order or delivery issue.,Operator 4,2026-10-17 12:43
-7,16,allergy question,Customer Saule Serikova (dry skin): allergy question.,Operator 2,2026-11-12 08:56
-8,18,allergy question,Customer Madina Tulegenova (oily skin): allergy question.,Operator 3,2026-10-17 19:23
-9,19,order or delivery issue,Customer Akbota Kassymova (no profile skin): order or delivery issue.,Operator 4,2026-10-26 22:06
-10,30,allergy question,Customer Diana Yesenova (combination skin): allergy question.,Operator 4,2026-11-06 21:19
-11,36,customer asked for a person,Customer Aliya Zhumabayeva (no profile skin): customer asked for a person.,Operator 6,2026-11-22 12:44
-12,39,medical condition mentioned,Customer Karina Tulegenova (no profile skin): medical condition mentioned.,Operator 1,2026-11-07 18:55
-13,45,allergy question,Customer Saule Zhumabayeva (oily skin): allergy question.,Operator 4,2026-11-22 10:17
-14,49,customer asked for a person,Customer Kamila Kassymova (normal skin): customer asked for a person.,Operator 5,2026-11-29 21:13
-15,66,customer asked for a person,Customer Daniyar Zhumabayeva (no profile skin): customer asked for a person.,Operator 1,2026-11-22 20:38
-16,71,customer asked for a person,Customer Zarina Ospanova (dry skin): customer asked for a person.,Operator 5,2026-10-25 18:27
-17,73,medical condition mentioned,Customer Sabina Serikova (no profile skin): medical condition mentioned.,Operator 6,2026-11-29 20:13
-18,76,allergy question,Customer Inkar Kassymova (normal skin): allergy question.,Operator 1,2026-10-28 10:30
-19,79,allergy question,Customer Ainur Tulegenova (no profile skin): allergy question.,Operator 6,2026-11-23 22:37
-20,95,order or delivery issue,Customer Arman Bekova (combination skin): order or delivery issue.,Operator 4,2026-11-10 11:57
-21,112,medical condition mentioned,Customer Aruzhan Tulegenova (combination skin): medical condition mentioned.,Operator 3,2026-10-28 21:28
-22,124,allergy question,Customer Inkar Mukanova (combination skin): allergy question.,Operator 4,2026-11-28 23:37
-23,130,allergy question,Customer Kamila Omarova (oily skin): allergy question.,Operator 6,2026-10-29 19:38
-24,134,order or delivery issue,Customer Arman Yesenova (combination skin): order or delivery issue.,Operator 6,2026-11-09 00:29
-25,139,medical condition mentioned,Customer Diana Sadykova (no profile skin): medical condition mentioned.,Operator 4,2026-11-12 20:20
-26,144,skin irritation,Customer Daniyar Omarova (oily skin): skin irritation.,Operator 2,2026-10-24 11:32
-27,155,customer asked for a person,Customer Madina Kassymova (combination skin): customer asked for a person.,Operator 4,2026-11-20 14:24
-28,158,skin irritation,Customer Ainur Iskakova (no profile skin): skin irritation.,Operator 1,2026-10-29 20:33
-29,185,skin irritation,Customer Ayana Serikova (sensitive skin): skin irritation.,Operator 1,2026-11-05 00:50
-30,191,allergy question,Customer Dinara Ospanova (oily skin): allergy question.,Operator 6,2026-10-17 22:18
-31,195,allergy question,Customer Dana Omarova (oily skin): allergy question.,Operator 1,2026-11-17 08:11
-32,198,allergy question,Customer Akbota Tulegenova (no profile skin): allergy question.,Operator 3,2026-11-24 11:40
-33,202,customer asked for a person,Customer Arman Serikova (combination skin): customer asked for a person.,Operator 2,2026-10-29 16:14
-34,205,order or delivery issue,Customer Madina Zhumabayeva (no profile skin): order or delivery issue.,Operator 3,2026-11-10 13:14
-35,213,customer asked for a person,Customer Ayana Serikova (dry skin): customer asked for a person.,Operator 4,2026-11-02 13:08
-36,220,skin irritation,Customer Aruzhan Yesenova (combination skin): skin irritation.,Operator 6,2026-11-05 17:36
-37,226,skin irritation,Customer Eleonora Bekova (combination skin): skin irritation.,Operator 2,2026-11-02 11:09
-38,228,order or delivery issue,Customer Akbota Bekova (combination skin): order or delivery issue.,Operator 5,2026-11-17 17:15
-39,240,customer asked for a person,Customer Togzhan Mukanova (oily skin): customer asked for a person.,Operator 1,2026-11-23 11:46
-40,243,medical condition mentioned,Customer Diana Mukanova (no profile skin): medical condition mentioned.,Operator 1,2026-11-15 19:04
-41,247,customer asked for a person,Customer Amina Bekova (combination skin): customer asked for a person.,Operator 3,2026-10-22 15:42
-42,249,allergy question,Customer Dinara Kenzhebekova (no profile skin): allergy question.,Operator 2,2026-10-15 08:33
-43,256,customer asked for a person,Customer Madina Ospanova (dry skin): customer asked for a person.,Operator 5,2026-11-12 09:00
-44,264,skin irritation,Customer Togzhan Mukanova (oily skin): skin irritation.,Operator 4,2026-11-23 12:16
-45,266,allergy question,Customer Nurdana Nurlanova (dry skin): allergy question.,Operator 5,2026-11-07 17:49
-46,271,skin irritation,Customer Tomiris Akhmetova (no profile skin): skin irritation.,Operator 4,2026-10-15 20:56
-47,295,skin irritation,Customer Arman Abenova (combination skin): skin irritation.,Operator 3,2026-10-23 16:46
-48,307,medical condition mentioned,Customer Zhanna Yesenova (no profile skin): medical condition mentioned.,Operator 1,2026-10-30 22:44
-49,311,allergy question,Customer Zarina Serikova (dry skin): allergy question.,Operator 1,2026-10-23 08:56
-50,317,allergy question,Customer Ayana Tulegenova (dry skin): allergy question.,Operator 4,2026-11-04 22:01
-51,318,allergy question,Customer Kamila Sadykova (no profile skin): allergy question.,Operator 6,2026-10-20 23:53
+1,3,medical condition mentioned,Customer Zarina Zhumabayeva (dry skin): medical condition mentioned.,Operator 5,2026-10-15 01:00
+2,7,customer asked for a person,Customer Laura Zhumabayeva (combination skin): customer asked for a person.,Operator 5,2026-11-05 02:50
+3,9,allergy question,Customer Eleonora Sadykova (combination skin): allergy question.,Operator 3,2026-10-18 17:33
+4,14,allergy question,Customer Zarina Ospanova (no profile skin): allergy question.,Operator 5,2026-11-27 00:06
+5,15,customer asked for a person,Customer Amina Sadykova (oily skin): customer asked for a person.,Operator 4,2026-11-23 21:54
+6,24,allergy question,Customer Sabina Bekova (combination skin): allergy question.,Operator 2,2026-10-24 22:32
+7,30,skin irritation,Customer Assem Ospanova (combination skin): skin irritation.,Operator 2,2026-10-23 12:48
+8,36,customer asked for a person,Customer Asel Akhmetova (dry skin): customer asked for a person.,Operator 2,2026-11-04 15:27
+9,40,order or delivery issue,Customer Inkar Omarova (sensitive skin): order or delivery issue.,Operator 4,2026-11-11 21:15
+10,51,customer asked for a person,Customer Nurdana Iskakova (sensitive skin): customer asked for a person.,Operator 2,2026-10-17 08:44
+11,59,order or delivery issue,Customer Assem Iskakova (combination skin): order or delivery issue.,Operator 5,2026-11-19 22:13
+12,63,skin irritation,Customer Aigerim Akhmetova (oily skin): skin irritation.,Operator 3,2026-11-10 00:52
+13,66,skin irritation,Customer Moldir Kenzhebekova (normal skin): skin irritation.,Operator 1,2026-11-21 23:24
+14,79,order or delivery issue,Customer Inkar Kassymova (no profile skin): order or delivery issue.,Operator 4,2026-11-10 11:57
+15,93,allergy question,Customer Laura Akhmetova (combination skin): allergy question.,Operator 5,2026-11-13 20:02
+16,97,medical condition mentioned,Customer Assem Ospanova (combination skin): medical condition mentioned.,Operator 4,2026-11-12 20:31
+17,120,customer asked for a person,Customer Ayana Sadykova (dry skin): customer asked for a person.,Operator 2,2026-11-16 16:20
+18,122,order or delivery issue,Customer Madina Omarova (oily skin): order or delivery issue.,Operator 4,2026-11-05 23:31
+19,128,skin irritation,Customer Asel Zhumabayeva (combination skin): skin irritation.,Operator 2,2026-10-24 11:32
+20,130,skin irritation,Customer Amina Kenzhebekova (combination skin): skin irritation.,Operator 1,2026-11-04 10:17
+21,168,skin irritation,Customer Madina Sadykova (oily skin): skin irritation.,Operator 5,2026-11-07 21:37
+22,173,customer asked for a person,Customer Diana Iskakova (combination skin): customer asked for a person.,Operator 3,2026-10-28 11:47
+23,178,order or delivery issue,Customer Moldir Sadykova (combination skin): order or delivery issue.,Operator 1,2026-11-14 17:09
+24,181,skin irritation,Customer Amina Kenzhebekova (combination skin): skin irritation.,Operator 4,2026-11-15 22:54
+25,182,skin irritation,Customer Aliya Zhumabayeva (no profile skin): skin irritation.,Operator 6,2026-11-14 17:18
+26,197,customer asked for a person,Customer Diana Serikova (no profile skin): customer asked for a person.,Operator 4,2026-11-02 13:08
+27,204,skin irritation,Customer Daniyar Omarova (dry skin): skin irritation.,Operator 6,2026-11-05 17:36
+28,207,customer asked for a person,Customer Diana Akhmetova (normal skin): customer asked for a person.,Operator 4,2026-11-05 20:20
+29,212,customer asked for a person,Customer Zarina Omarova (dry skin): customer asked for a person.,Operator 4,2026-11-06 19:51
+30,221,customer asked for a person,Customer Nurdana Kenzhebekova (no profile skin): customer asked for a person.,Operator 1,2026-10-24 09:28
+31,232,allergy question,Customer Saule Omarova (sensitive skin): allergy question.,Operator 5,2026-11-14 23:14
+32,242,skin irritation,Customer Diana Serikova (no profile skin): skin irritation.,Operator 4,2026-10-22 00:52
+33,247,skin irritation,Customer Diana Akhmetova (normal skin): skin irritation.,Operator 4,2026-11-23 12:16
+34,249,allergy question,Customer Saule Yesenova (no profile skin): allergy question.,Operator 5,2026-11-07 17:49
+35,255,customer asked for a person,Customer Saule Sadykova (oily skin): customer asked for a person.,Operator 5,2026-11-15 22:58
+36,265,medical condition mentioned,Customer Inkar Abenova (no profile skin): medical condition mentioned.,Operator 2,2026-11-08 14:25
+37,268,customer asked for a person,Customer Tomiris Bekova (combination skin): customer asked for a person.,Operator 6,2026-11-06 20:38
+38,277,skin irritation,Customer Sabina Ospanova (oily skin): skin irritation.,Operator 3,2026-11-04 23:46
+39,309,customer asked for a person,Customer Arman Yesenova (dry skin): customer asked for a person.,Operator 2,2026-11-02 09:08
+40,315,customer asked for a person,Customer Eleonora Sadykova (combination skin): customer asked for a person.,Operator 3,2026-10-29 20:37

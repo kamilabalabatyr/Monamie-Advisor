@@ -3,15 +3,16 @@ Generate the demo database for the MonAmie Smart Beauty Advisor prototype.
 
 Creates monamie.db (SQLite) and a data/ folder with one CSV per table.
 All customer, order and chat data is SYNTHETIC (generated with a fixed seed).
-The product catalogue is an ILLUSTRATIVE sample modelled on a perfume and
-cosmetics retailer; prices are approximate and should be replaced with real
-prices from monamie.kz before any real use.
+The product catalogue is REAL: 141 skincare products from monamie.kz
+(names, prices, discounts and photos, collected December 6, 2026);
+stock levels and skin-type tags are set for the prototype.
 
 Run:  python generate_data.py
 """
 import csv
 import os
 import random
+import re
 import sqlite3
 from datetime import datetime, timedelta
 
@@ -24,55 +25,54 @@ SKIN_TYPES = ["dry", "oily", "combination", "normal", "sensitive"]
 CONCERNS = ["dryness", "acne", "ageing", "pigmentation", "redness", "dullness", "pores"]
 
 # ---------------------------------------------------------------- catalogue
-# (category, product line name, skin types, concerns, key ingredients, base price KZT)
-TEMPLATES = [
-    ("cleanser", "Gentle Foaming Cleanser", "oily,combination", "acne,pores", "salicylic acid, zinc", 7900),
-    ("cleanser", "Hydrating Cream Cleanser", "dry,normal,sensitive", "dryness,redness", "ceramides, glycerin", 8400),
-    ("cleanser", "Micellar Cleansing Water", "all", "dullness", "micellar water, cucumber extract", 5900),
-    ("toner", "Pore Refining Toner", "oily,combination", "pores,acne", "niacinamide, witch hazel", 9200),
-    ("toner", "Soothing Hydrating Toner", "dry,sensitive,normal", "redness,dryness", "panthenol, centella", 8800),
-    ("serum", "Vitamin C Brightening Serum", "normal,combination,dry", "pigmentation,dullness", "vitamin C, ferulic acid", 18900),
-    ("serum", "Hyaluronic Moisture Serum", "all", "dryness", "hyaluronic acid, B5", 15400),
-    ("serum", "Niacinamide Blemish Serum", "oily,combination", "acne,pores", "niacinamide 10%, zinc", 12900),
-    ("serum", "Retinol Night Serum", "normal,combination,oily", "ageing,pigmentation", "retinol 0.3%, squalane", 21900),
-    ("serum", "Calming Cica Serum", "sensitive,dry", "redness", "centella asiatica, madecassoside", 14200),
-    ("moisturiser", "Oil-Free Gel Cream", "oily,combination", "acne,pores", "hyaluronic acid, niacinamide", 13900),
-    ("moisturiser", "Rich Barrier Cream", "dry,sensitive", "dryness,redness", "ceramides, shea butter", 14900),
-    ("moisturiser", "Daily Moisture Lotion", "normal,combination", "dullness", "glycerin, vitamin E", 11900),
-    ("moisturiser", "Firming Anti-Age Cream", "dry,normal", "ageing", "peptides, retinyl palmitate", 24900),
-    ("moisturiser", "Winter Repair Balm", "dry,sensitive", "dryness", "squalane, oat extract", 16500),
-    ("sunscreen", "Light Fluid SPF 50", "all", "pigmentation,ageing", "UV filters, vitamin E", 12500),
-    ("sunscreen", "Mattifying Sun Gel SPF 50", "oily,combination", "pores,acne", "UV filters, silica", 13200),
-    ("mask", "Clay Purifying Mask", "oily,combination", "pores,acne", "kaolin, charcoal", 9900),
-    ("mask", "Overnight Hydrating Mask", "dry,normal", "dryness,dullness", "hyaluronic acid, squalane", 12400),
-    ("eye", "Depuffing Eye Gel", "all", "ageing", "caffeine, peptides", 14600),
-    ("foundation", "Anti-Blemish Liquid Foundation", "oily,combination", "acne", "salicylic acid, mineral pigments", 17340),
-    ("foundation", "Hydrating Satin Foundation", "dry,normal", "dryness,dullness", "hyaluronic acid, pigments", 18900),
-    ("lips", "Nourishing Lip Balm", "all", "dryness", "shea butter, beeswax", 4900),
-    ("perfume", "Eau de Parfum 50 ml", "all", "", "fragrance", 39900),
+# Real MonAmie skincare products (brand, Russian and English titles, prices, photos) collected
+# from monamie.kz on December 6, 2026. Skin types and concerns were tagged from the product
+# names for the prototype. Stock levels are simulated.
+CATALOG_PATH = os.path.join(HERE, "data_source", "monamie_catalog.psv")
+IMG_BASE = "https://www.monamie.kz/upload/iblock/"
+INGREDIENTS = [  # keyword in the English name -> key ingredient shown to the customer
+    ("niacinamide", "niacinamide"), ("txa", "tranexamic acid"), ("vitamin c", "vitamin C"),
+    ("vita c", "vitamin C"), ("hyaluronic", "hyaluronic acid"), ("ceramide", "ceramides"),
+    ("panthenol", "panthenol"), ("b5", "panthenol (B5)"), ("pdrn", "PDRN"), ("peptide", "peptides"),
+    ("retinol", "retinol"), ("retinal", "retinal"), ("collagen", "collagen"), ("centella", "centella asiatica"),
+    ("cica", "centella asiatica"), ("salicylic", "salicylic acid"), ("aha", "AHA/BHA acids"),
+    ("zinc", "zinc"), ("snail", "snail mucin"), ("urea", "urea"), ("caffeine", "caffeine"),
+    ("micellar", "micellar water"), ("thermal", "thermal water"), ("spf", "UV filters"),
+    ("mineral", "mineral UV filters"), ("shea", "shea butter"), ("honey", "honey"), ("sugar", "sugar scrub"),
+    ("olive", "olive extract"), ("argan", "argan oil"), ("avocado", "avocado"), ("green tea", "green tea"),
+    ("cucumber", "cucumber extract"), ("gold", "colloidal gold"), ("biotin", "biotin (B7)"),
+    ("bamboo", "black bamboo charcoal"), ("exosome", "exosomes"), ("oil", "plant oils"),
+    ("cold cream", "cold cream"), ("cocoa", "cocoa butter"),
 ]
-BRANDS = ["Clinique", "La Roche-Posay", "Vichy", "Bioderma", "CeraVe", "Lancome",
-          "Estee Lauder", "Garnier", "Kiehl's", "Shiseido", "Clarins", "L'Oreal Paris"]
-PREMIUM = {"Lancome": 1.6, "Estee Lauder": 1.6, "Shiseido": 1.5, "Clarins": 1.45, "Kiehl's": 1.35, "Clinique": 1.25}
-BUDGET = {"Garnier": 0.55, "L'Oreal Paris": 0.65, "CeraVe": 0.8, "Bioderma": 0.85}
+
+
+def ingredients_for(name):
+    low = name.lower()
+    found = []
+    for key, ing in INGREDIENTS:
+        if re.search(r"\b" + re.escape(key) + r"\b", low) and ing not in found:
+            found.append(ing)
+    return ", ".join(found[:3]) or "see product page"
 
 
 def build_products():
     products = []
-    pid = 1
-    for brand in BRANDS:
-        for t in random.sample(TEMPLATES, 10):
-            cat, line, skins, concerns, ingr, base = t
-            factor = PREMIUM.get(brand, BUDGET.get(brand, 1.0))
-            price = int(round(base * factor * random.uniform(0.9, 1.1), -2))
-            stock = random.choice([0, 2, 5, 8, 12, 20, 35, 50]) if random.random() > 0.08 else 0
-            desc = (f"{brand} {line}: {cat} for {skins.replace(',', ', ')} skin"
-                    + (f", targets {concerns.replace(',', ', ')}" if concerns else "")
-                    + f". Key ingredients: {ingr}.")
-            products.append(dict(product_id=pid, brand=brand, name=f"{brand} {line}", category=cat,
-                                 skin_types=skins, concerns=concerns, key_ingredients=ingr,
-                                 price_kzt=price, stock_qty=stock, description=desc))
-            pid += 1
+    with open(CATALOG_PATH, encoding="utf-8") as f:
+        rows = list(csv.DictReader(f, delimiter="|"))
+    for pid, r in enumerate(rows, start=1):
+        price = int(r["price"])
+        old = int(r["old_price"]) if r["old_price"] else None
+        skins = r["skin"] or "all"
+        stock = random.choice([0, 2, 4, 6, 9, 12, 18, 25, 40]) if random.random() > 0.06 else 0
+        ingr = ingredients_for(r["name"])
+        desc = (f"{r['brand']} {r['name']} ({r['title_ru']}): {r['cat']} for {skins.replace(',', ', ')} skin"
+                + (f", targets {r['concerns'].replace(',', ', ')}" if r["concerns"] else "")
+                + f". Key ingredients: {ingr}.")
+        products.append(dict(product_id=pid, brand=r["brand"], name=f"{r['brand']} {r['name']}",
+                             title_ru=r["title_ru"], category=r["cat"], skin_types=skins,
+                             concerns=r["concerns"], key_ingredients=ingr, price_kzt=price,
+                             old_price_kzt=old, stock_qty=stock,
+                             image_url=IMG_BASE + r["img"] if r["img"] else "", description=desc))
     return products
 
 
@@ -162,7 +162,7 @@ def build_chats(customers, profiles, products, orders, items):
         handed = random.random() < 0.14
         answered = "operator" if handed else "AI"
         # recommendations made by the advisor
-        pool = [x for x in products if x["stock_qty"] > 0 and x["category"] != "perfume"]
+        pool = [x for x in products if x["stock_qty"] > 0]
         if p:
             pool = [x for x in pool if p["skin_type"] in x["skin_types"] or x["skin_types"] == "all"] or pool
         n_rec = 0 if handed and random.random() < 0.5 else random.choice([1, 2, 3])
@@ -191,8 +191,9 @@ SCHEMA = """
 CREATE TABLE Customers (customer_id INTEGER PRIMARY KEY, name TEXT, phone TEXT, email TEXT, city TEXT, bonus_level TEXT);
 CREATE TABLE SkinProfiles (profile_id INTEGER PRIMARY KEY, customer_id INTEGER UNIQUE REFERENCES Customers(customer_id),
     skin_type TEXT, concerns TEXT, budget_kzt INTEGER, consent_date TEXT);
-CREATE TABLE Products (product_id INTEGER PRIMARY KEY, brand TEXT, name TEXT, category TEXT, skin_types TEXT,
-    concerns TEXT, key_ingredients TEXT, price_kzt INTEGER, stock_qty INTEGER, description TEXT);
+CREATE TABLE Products (product_id INTEGER PRIMARY KEY, brand TEXT, name TEXT, title_ru TEXT, category TEXT,
+    skin_types TEXT, concerns TEXT, key_ingredients TEXT, price_kzt INTEGER, old_price_kzt INTEGER,
+    stock_qty INTEGER, image_url TEXT, description TEXT);
 CREATE TABLE Orders (order_id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES Customers(customer_id),
     order_date TEXT, channel TEXT, total_kzt INTEGER, status TEXT);
 CREATE TABLE OrderItems (item_id INTEGER PRIMARY KEY, order_id INTEGER REFERENCES Orders(order_id),
