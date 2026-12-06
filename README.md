@@ -17,6 +17,7 @@ catalogue, and hands allergy or irritation questions to a human operator.
 | `monamie.db` | SQLite database, 8 tables (same as the ERD) |
 | `data/*.csv` | The same tables as CSV (for Excel / the report) |
 | `queries.sql` | 8 SQL queries that answer business questions |
+| `evaluate.py` | Part 4: tests Ami on 30 labelled questions (hand-off accuracy, suitable picks, grounding); results in `data/evaluation_results.csv` |
 
 Dataset size: 141 real products, 220 customers, 158 skin profiles, 445 orders, 720 order items,
 320 chat sessions, 575 recommendations, 40 hand-offs.
