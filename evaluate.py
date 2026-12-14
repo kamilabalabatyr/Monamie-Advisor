@@ -68,17 +68,11 @@ TEST_SET = [
 
 
 def load_app_logic():
-    """Import the safety gate and retrieval from app.py without starting the Streamlit page."""
-    src = open(os.path.join(HERE, "app.py"), encoding="utf-8").read()
-    start = src.index("# ------------------------------------------------------------------ database helpers")
-    end = src.index("# ------------------------------------------------------------------ top bar")
-    ns = {"__name__": "evaluate"}
-    header = ("import html, os, re, sqlite3, time\nimport pandas as pd\nimport streamlit as st\n"
-              "from datetime import datetime\nfrom i18n import LANG_NAME, LANGS, concern_label, skin_label, tr\n"
-              f"HERE = {HERE!r}\nDB_PATH = os.path.join(HERE, 'monamie.db')\n"
-              "def kzt(v):\n    return f\"{int(v):,}\".replace(',', ' ') + ' ₸'\n")
-    exec(header + src[start:end], ns)
-    return ns
+    """The safety gate, retrieval and Gemini call used by the app (ai.py) and the database path (core.py)."""
+    import ai
+    import core
+    return {"needs_human": ai.needs_human, "retrieve": ai.retrieve, "ask_gemini": ai.ask_gemini,
+            "DB_PATH": core.DB_PATH}
 
 
 def suitable(p, cat, skin, concern, budget):

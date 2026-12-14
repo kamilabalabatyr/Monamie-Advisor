@@ -1,75 +1,102 @@
-# MonAmie Smart Beauty Advisor — prototype
+# MonAmie information system — Final Exam project
 
-Working prototype for the Endterm project (Fundamentals of Business for IS).
-An AI beauty consultant for MonAmie's online shop: it recognises the logged-in customer,
-uses their skin profile and purchase history, recommends 1–3 in-stock products from the
-catalogue, and hands allergy or irritation questions to a human operator.
+**Course:** Fundamentals of Business for Information Systems (INFT3106), KBTU, Fall 2026
+**Company:** MonAmie, a perfume and cosmetics retail chain in Kazakhstan (28 stores, online shop since 2015)
 
-## What is inside
+MonAmie says: *our work is slow, our customers are not satisfied with our service and our competitors are growing.*
+This is one working information system with **one shared database** that fixes it: ERP, the order process,
+supply chain, CRM, e-commerce on a phone, a BI dashboard and an AI beauty consultant called Ami.
+Data entered in one part shows up in all the others.
+
+## How to open it
+
+1. Install Python 3.10 or newer (python.org).
+2. In a terminal, in this folder:
+   ```bash
+   python3 -m pip install -r requirements.txt
+   python3 generate_data.py        # creates a fresh monamie.db (run again any time to reset the data)
+   python3 download_images.py      # optional: saves product photos locally, so the demo works offline
+   python3 -m streamlit run app.py
+   ```
+3. The browser opens at http://localhost:8501. **On a phone:** connect the phone to the same Wi-Fi and open
+   the "Network URL" that Streamlit prints (for example `http://192.168.1.5:8501`).
+4. Optional, real AI answers: get a free key at https://aistudio.google.com and paste it into **AI settings**
+   in the sidebar, or save it in `.streamlit/secrets.toml` as `GEMINI_API_KEY = "..."` (this file is in
+   `.gitignore` and never goes to GitHub). Without a key Ami answers with rule-based templates.
+
+### Logins for the 3 roles
+
+| Role | Login | Password | What this role sees |
+| --- | --- | --- | --- |
+| Customer | `customer` | `customer123` | Shop, Ami chat, bag and test payment, my orders with tracking, skin profile |
+| Staff | `staff` | `staff123` | Orders (status steps), stock and suppliers, customers, chat hand-offs |
+| Manager | `manager` | `manager123` | Dashboard, customers and promotions, stock, orders, AI quality, SQL |
+
+22 more customer accounts: their e-mail from the `Users` table, password `customer123`.
+Passwords are stored only as salted PBKDF2 hashes.
+
+**Test payment:** card `4242 4242 4242 4242`, any expiry date and CVC, or "Kaspi QR (test)".
+No real money is taken and real card numbers are refused.
+
+## How to test it: the full story (about 5 minutes)
+
+1. **Customer, on a phone** — log in as `customer` (Madina, a VIP customer). The shop shows her personal
+   VIP promotion. Open **Ami**, tap *"Serum for acne"* → Ami recommends 3 real products.
+2. Add **PAX MOLY Niacinamide 5% + Hyaluronic Acid 5% serum** to the bag → **Bag** → the VIP discount is applied
+   automatically → pay with the test card → order **paid**.
+3. **Stock goes down:** that serum had 6 units with a reorder point of 5; now it has 5.
+4. **Staff** — log in as `staff` → **Orders**: the new order is waiting → *Mark as packing* → *shipped*.
+   The customer sees each step in **My orders**.
+5. **Low-stock alert:** **Stock and suppliers** now lists the serum with a reorder suggestion from the demand
+   forecast and the supplier's delivery time → **Create purchase order** → later **Receive delivery** → stock goes up.
+6. **Manager** — log in as `manager` → **Dashboard**: revenue today, orders to process and low-stock products
+   have changed. **Customers and promotions**: switch a group promotion on or off.
+
+## What the system does (requirements → where to find it)
+
+| Requirement | Course topic | Where in the system |
+| --- | --- | --- |
+| One database: customers, products, suppliers, orders, stock; a new order updates stock and sales | ERP (weeks 2, 5) | `monamie.db` (13 tables); `core.place_order` lowers stock in the same transaction |
+| Main business process step by step with a status | Business processes (10) | new → paid → packing → shipped → delivered, every step saved in `OrderStatusHistory`; staff **Orders** |
+| Low-stock alert, reorder suggestion, supplier list with delivery times | Supply chain (3) | staff **Stock and suppliers**; `PurchaseOrders`; `Suppliers.lead_time_days` |
+| Customer groups, order history per customer, automatic promo for one group | CRM (4) | **Customers and promotions**: 5 groups (VIP, Loyal, New, At risk, No orders), history per customer, `Promotions` applied in the bag automatically |
+| Browse, add to cart, pay (test mode), track an order — on a phone | E-commerce and mobile (6) | customer **Shop**, **Bag**, **My orders**; layout stacks into one column on phones |
+| Dashboard with 4 numbers from the system's data and a decision | Decisions and BI (11) | manager **Dashboard**: revenue 30 days, orders to process, low-stock products, AI advice → sale |
+| One working AI feature | AI in business (13) | **Ami**, a chatbot that answers customer questions and recommends in-stock products (retrieval + Gemini); plus a demand forecast for reorder suggestions |
+| Login for 3 roles, each sees different screens | IS in business (1) | `Users` table, login page, menus per role |
+
+## Data
+
+All people, orders and chats are made up (generated with a fixed seed, no real customers).
+The 141 products (names, prices, discounts, photos) are real, collected from monamie.kz on 6 December 2026;
+supplier company names, stock levels and costs are made up.
+
+| Table | Rows | Table | Rows |
+| --- | --- | --- | --- |
+| Customers | 220 | OrderStatusHistory | 1,460 |
+| Users | 25 | PurchaseOrders | 34 |
+| Suppliers | 43 | Promotions | 3 |
+| Products | 141 | SkinProfiles | 158 |
+| Orders | 459 | ChatSessions | 320 |
+| OrderItems | 748 | Recommendations / Handoffs | 575 / 40 |
+
+## Files
 
 | File | What it is |
 | --- | --- |
-| `app.py` | Streamlit web app (5 pages) |
-| `i18n.py` | Interface texts in Kazakh, Russian and English |
-| `static/` | Ami the fairy: banner video, poster and chat avatar |
-| `data_source/monamie_catalog.psv` | Real MonAmie catalogue (141 skincare products, prices, photos), collected from monamie.kz |
-| `generate_data.py` | Creates `monamie.db` and the CSV files with a fixed seed |
-| `monamie.db` | SQLite database, 8 tables (same as the ERD) |
-| `data/*.csv` | The same tables as CSV (for Excel / the report) |
-| `queries.sql` | 8 SQL queries that answer business questions |
-| `evaluate.py` | Part 4: tests Ami on 30 labelled questions (hand-off accuracy, suitable picks, grounding); results in `data/evaluation_results.csv` |
+| `app.py` | The web app: login, screens for customer, staff and manager |
+| `core.py` | Business logic on the shared database: orders, statuses, stock, reorder, CRM groups, promotions, KPIs |
+| `ai.py` | Ami: safety gate, catalogue search and Gemini (retrieval-augmented generation) |
+| `i18n.py`, `styles.py` | Texts in Kazakh, Russian, English; design for desktop and phone |
+| `generate_data.py` | Creates `monamie.db` and `data/*.csv` |
+| `queries.sql` | 12 SQL queries for business questions (shown on the manager's SQL page) |
+| `evaluate.py` | Tests Ami on 30 labelled questions: `python3 evaluate.py` |
+| `CONTRIBUTIONS.md` | Who did what |
 
-Dataset size: 141 real products, 220 customers, 158 skin profiles, 445 orders, 720 order items,
-320 chat sessions, 575 recommendations, 40 hand-offs.
+## How Ami works
 
-**Data note for the report:** customers, orders and chats are synthetic (generated, no real people).
-The product catalogue is real: 141 skincare products from monamie.kz (names, prices, discounts, photos, December 6, 2026). Stock levels and skin-type tags are set for the prototype. Product photos load from monamie.kz, so the app needs internet.
-
-## Working features (for the demo)
-
-1. **Ami, the AI beauty advisor** — a fairy mascot greets the customer in a video banner; the chat recommends real MonAmie products as cards with photo, price, discount and a "В корзину" button. Interface and answers in **KZ / RU / EN** (switcher at the top right).
-2. **Checkout from the chat** — creates a real order (channel `website`) and marks the consultation as converted.
-3. **Hand-off to a human** — words like "аллергия", "жжение", "раздражение", "оператор" stop the AI and send the chat with a summary to the **Operator queue**.
-4. **My skin profile** — form with a separate consent checkbox; the advisor uses it immediately.
-5. **Manager dashboard** — 6 KPIs and 4 charts. **SQL queries** — runs all queries from `queries.sql`.
-
-## How to run (Mac)
-
-1. Install Python 3.10+ from python.org if you don't have it.
-2. Open **Terminal**, go to the folder and install the libraries:
-   ```bash
-   cd ~/Downloads/monamie_advisor
-   python3 -m pip install -r requirements.txt
-   ```
-3. Start the app:
-   ```bash
-   python3 -m streamlit run app.py
-   ```
-   The browser opens at http://localhost:8501.
-4. **Turn on the real AI (free):** get a key at https://aistudio.google.com → "Get API key",
-   paste it into **Gemini API key** in the left sidebar. Without a key the app still works in rule-based mode.
-   To avoid pasting it every time: `export GEMINI_API_KEY="your-key"` before step 3.
-
-**Product photos offline (recommended before the defence):** `python3 download_images.py` saves all photos
-into `static/products/`; the app then uses the local copies and does not need monamie.kz.
-
-To reset all data to the original state: `python3 generate_data.py`.
-
-## Demo script (4–5 min)
-
-1. Log in as a customer with a profile → the advisor greets by name and already knows the skin type.
-2. Ask: *«Подберите увлажняющий крем на зиму до 15 000 ₸»* → 1–3 products with prices → **Add to cart** → **Checkout**.
-3. Ask: *«После крема у меня покраснение и жжение»* → the AI hands the chat to an operator.
-4. Open **Operator queue** → the new case with a summary is on top.
-5. Open **Manager dashboard** → KPIs updated; explain the two decisions.
-6. Open **SQL queries** → show 2–3 queries.
-
-## How the AI works
-
-Retrieval-augmented generation (RAG):
-1. **Retrieve** — the app scores in-stock products by product type, skin type, concerns and budget
-   (from the message and the saved profile) and keeps the top 8.
-2. **Generate** — only those 8 products are sent to Gemini with rules: recommend 1–3 of them, never invent products,
-   no diagnoses, answer in the customer's language. Product IDs in the answer are checked against the list.
-3. **Human in the loop** — medical words are caught *before* the AI is called, so those chats always go to a person.
-No name, phone or e-mail is sent to Gemini.
+1. **Safety gate** — words about allergy, irritation, pregnancy, medication or "I want a person" stop the AI;
+   the chat goes to staff (**Chat hand-offs**) with a summary.
+2. **Retrieve** — in-stock products are scored by category, skin type, concerns and budget; the top 8 are kept.
+3. **Generate** — only those 8 go to Gemini, with rules: recommend 1–3, never invent products, no diagnoses.
+   Prices and stock always come from the database. No name, phone or e-mail is sent to Gemini.

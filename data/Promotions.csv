@@ -1,0 +1,4 @@
+promo_id,segment,code,discount_pct,active,created_at,message
+1,At risk,COMEBACK15,15,1,2026-11-20,We miss you! 15% off your next skincare order.
+2,VIP,VIPGLOW10,10,1,2026-11-01,Thank you for being a VIP: 10% off and early access to new arrivals.
+3,New,WELCOME5,5,0,2026-10-01,Welcome to MonAmie: 5% off your second order.

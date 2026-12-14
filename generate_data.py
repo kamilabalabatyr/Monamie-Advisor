@@ -7,9 +7,15 @@ The product catalogue is REAL: 141 skincare products from monamie.kz
 (names, prices, discounts and photos, collected December 6, 2026);
 stock levels and skin-type tags are set for the prototype.
 
+Final-exam additions (separate random generator, so the earlier tables stay identical):
+suppliers with delivery times, reorder points, an order process with statuses
+(new -> paid -> packing -> shipped -> delivered), status history, purchase orders to
+suppliers, CRM promotions and user accounts for 3 roles (customer, staff, manager).
+
 Run:  python generate_data.py
 """
 import csv
+import hashlib
 import os
 import random
 import re
@@ -187,15 +193,175 @@ def build_chats(customers, profiles, products, orders, items):
     return sessions, recs, handoffs
 
 
+# ---------------------------------------------------------------- final exam: ERP, supply chain, CRM, roles
+rnd = random.Random(2026)  # separate generator: the tables above stay exactly as in the endterm
+TODAY = datetime(2026, 12, 14, 12, 0)
+SUPPLIER_GROUPS = {  # brand -> (country, typical delivery time in days); company names are made up
+    "Korea": (["PAX MOLY", "ANUA", "MEDICUBE", "DR.ALTHEA", "SKIN1004", "HOLIKA HOLIKA", "ARENCIA", "VT COSMETICS",
+               "AXIS-Y", "NEEDLY", "CELRANICO", "YEPPDA", "PUREDERM"], (12, 18)),
+    "France": (["LA ROCHE-POSAY", "VICHY", "AVENE", "BIODERMA", "URIAGE", "DIOR", "CHANEL", "GUERLAIN"], (16, 24)),
+    "Italy": (["COLLISTAR", "PUPA", "NAJ OLEARI", "DOLCE&GABBANA"], (14, 20)),
+    "USA / UK": (["LA MER", "ESTÉE LAUDER", "CLINIQUE", "PALMER'S", "GOSH", "BIOTHERM", "SHISEIDO"], (10, 16)),
+    "Russia / CIS": (["NOVOSVIT", "KORA", "ПРОПЕЛЛЕР", "EVA MOSAIC", "MIXIT", "SOLOMEYA", "NINELLE",
+                      "BEAUTY ASSISTANT", "SATI TALANA", "GARNIER", "WELEDA"], (4, 8)),
+}
+DISTRIBUTOR_WORDS = ["Distribution", "Trade", "Import", "Supply", "Partners", "Group"]
+
+
+def build_suppliers(products):
+    """One authorised distributor per brand (made-up company names)."""
+    brands = sorted({p["brand"] for p in products})
+    rows, brand_to_sup = [], {}
+    for sid, b in enumerate(brands, start=1):
+        country, (lo, hi) = next(((c, lt) for c, (bs, lt) in SUPPLIER_GROUPS.items() if b in bs), ("Kazakhstan", (3, 6)))
+        clean = re.sub(r"[^A-Za-z ]", "", b.title()).strip() or "Propeller"
+        rows.append(dict(supplier_id=sid, name=f"{clean} {rnd.choice(DISTRIBUTOR_WORDS)} LLP", brand=b, country=country,
+                         contact_email=f"orders@{clean.lower().replace(' ', '')}-supply.example.kz",
+                         phone=f"+7 727 {rnd.randint(200, 399)} {rnd.randint(10, 99)} {rnd.randint(10, 99)}",
+                         lead_time_days=rnd.randint(lo, hi), min_order_qty=rnd.choice([6, 10, 12, 20])))
+        brand_to_sup[b] = sid
+    return rows, brand_to_sup
+
+
+DEMO_PRODUCT = "PAX MOLY Niacinamide 5% + Hyaluronic Acid 5% AC Serum"  # first pick for "serum for acne"
+
+
+def extend_products(products, brand_to_sup):
+    for p in products:
+        p["supplier_id"] = brand_to_sup[p["brand"]]
+        p["cost_kzt"] = int(round(p["price_kzt"] * rnd.uniform(0.55, 0.68), -1))
+        p["reorder_point"] = 8 if p["price_kzt"] < 5000 else 5 if p["price_kzt"] < 20000 else 3
+        # warehouse after the last delivery: most items well stocked, a few low or out of stock
+        if p["stock_qty"] == 0 and rnd.random() < 0.5:
+            continue
+        p["stock_qty"] = p["stock_qty"] + rnd.randint(8, 30)
+    for p in rnd.sample([x for x in products if x["stock_qty"] > 0 and x["name"] != DEMO_PRODUCT], 6):
+        p["stock_qty"] = rnd.randint(1, p["reorder_point"])
+    for p in products:  # the live demo: one more sale of this serum triggers the low-stock alert
+        if p["name"] == DEMO_PRODUCT:
+            p["stock_qty"] = p["reorder_point"] + 1
+
+
+STATUS_FLOW = ["new", "paid", "packing", "shipped", "delivered"]
+
+
+def add_recent_orders(customers, products, orders, items, n=14):
+    """Online orders from the last 10 days, still moving through the order process."""
+    oid, iid = len(orders) + 1, len(items) + 1
+    for _ in range(n):
+        c = rnd.choice(customers)
+        d = rand_date(datetime(2026, 12, 4), datetime(2026, 12, 14, 10))
+        total = 0
+        for p in rnd.sample([x for x in products if x["stock_qty"] > 0], k=rnd.choice([1, 1, 2, 3])):
+            items.append(dict(item_id=iid, order_id=oid, product_id=p["product_id"], quantity=1,
+                              unit_price_kzt=p["price_kzt"]))
+            total += p["price_kzt"]
+            iid += 1
+        orders.append(dict(order_id=oid, customer_id=c["customer_id"], order_date=d.strftime("%Y-%m-%d %H:%M"),
+                           channel=rnd.choice(["website", "app", "website"]), total_kzt=total, status="issued"))
+        oid += 1
+
+
+def extend_orders(orders):
+    """Give every order a status from the order process, a payment status and its history."""
+    history, hid = [], 1
+    for o in orders:
+        d = datetime.strptime(o["order_date"], "%Y-%m-%d %H:%M")
+        age = (TODAY - d).days
+        if o["status"] == "cancelled":
+            final, steps = "cancelled", ["new", "cancelled"]
+        elif o["channel"] == "store":
+            final, steps = "delivered", ["paid", "delivered"]  # bought at the till
+        elif age > 21:
+            final, steps = "delivered", STATUS_FLOW
+        else:
+            final = rnd.choice(["new", "paid", "paid", "packing", "shipped", "delivered"])
+            steps = STATUS_FLOW[: STATUS_FLOW.index(final) + 1]
+        o["status"] = final
+        o["payment_status"] = "refunded" if final == "cancelled" and rnd.random() < 0.5 else (
+            "unpaid" if final in ("new", "cancelled") else "paid")
+        o["payment_method"] = "cash in store" if o["channel"] == "store" else rnd.choice(["card", "Kaspi QR", "card"])
+        o["promo_code"] = ""
+        o["discount_kzt"] = 0
+        t = d
+        for st in steps:
+            history.append(dict(history_id=hid, order_id=o["order_id"], status=st,
+                                changed_at=t.strftime("%Y-%m-%d %H:%M"),
+                                changed_by="customer" if st == "new" else ("store" if o["channel"] == "store" else "staff")))
+            hid += 1
+            t += timedelta(hours=rnd.randint(2, 30))
+    return history
+
+
+def build_purchase_orders(products, suppliers):
+    sup = {s["supplier_id"]: s for s in suppliers}
+    rows, poid = [], 1
+    for p in rnd.sample(products, 34):
+        s = sup[p["supplier_id"]]
+        created = rand_date(datetime(2026, 9, 1), datetime(2026, 12, 10)).replace(tzinfo=None)
+        expected = created + timedelta(days=s["lead_time_days"])
+        status = "received" if expected < TODAY else "ordered"
+        rows.append(dict(po_id=poid, supplier_id=s["supplier_id"], product_id=p["product_id"],
+                         quantity=max(s["min_order_qty"], p["reorder_point"] * 3), unit_cost_kzt=p["cost_kzt"],
+                         status=status, created_at=created.strftime("%Y-%m-%d"),
+                         expected_at=expected.strftime("%Y-%m-%d"),
+                         received_at=expected.strftime("%Y-%m-%d") if status == "received" else ""))
+        poid += 1
+    return rows
+
+
+def build_promotions():
+    return [
+        dict(promo_id=1, segment="At risk", code="COMEBACK15", discount_pct=15, active=1, created_at="2026-11-20",
+             message="We miss you! 15% off your next skincare order."),
+        dict(promo_id=2, segment="VIP", code="VIPGLOW10", discount_pct=10, active=1, created_at="2026-11-01",
+             message="Thank you for being a VIP: 10% off and early access to new arrivals."),
+        dict(promo_id=3, segment="New", code="WELCOME5", discount_pct=5, active=0, created_at="2026-10-01",
+             message="Welcome to MonAmie: 5% off your second order."),
+    ]
+
+
+def hash_password(password, salt):
+    return hashlib.pbkdf2_hmac("sha256", password.encode(), salt.encode(), 100_000).hex()
+
+
+def build_users(customers):
+    """Demo accounts for the 3 roles. Passwords are stored only as salted PBKDF2 hashes."""
+    rows = [dict(user_id=1, username="customer", role="customer", customer_id=1, display_name=customers[0]["name"]),
+            dict(user_id=2, username="staff", role="staff", customer_id=None, display_name="Aliya (warehouse and orders)"),
+            dict(user_id=3, username="manager", role="manager", customer_id=None, display_name="Dana (e-commerce manager)")]
+    for i, c in enumerate(customers[1:23], start=4):  # more customer logins: email + demo password
+        rows.append(dict(user_id=i, username=c["email"], role="customer", customer_id=c["customer_id"],
+                         display_name=c["name"]))
+    for r in rows:
+        pwd = {"customer": "customer123", "staff": "staff123", "manager": "manager123"}[r["role"]]
+        r["salt"] = hashlib.sha256(r["username"].encode()).hexdigest()[:16]
+        r["password_hash"] = hash_password(pwd, r["salt"])
+    return rows
+
+
 SCHEMA = """
 CREATE TABLE Customers (customer_id INTEGER PRIMARY KEY, name TEXT, phone TEXT, email TEXT, city TEXT, bonus_level TEXT);
 CREATE TABLE SkinProfiles (profile_id INTEGER PRIMARY KEY, customer_id INTEGER UNIQUE REFERENCES Customers(customer_id),
     skin_type TEXT, concerns TEXT, budget_kzt INTEGER, consent_date TEXT);
+CREATE TABLE Suppliers (supplier_id INTEGER PRIMARY KEY, name TEXT, brand TEXT, country TEXT, contact_email TEXT,
+    phone TEXT, lead_time_days INTEGER, min_order_qty INTEGER);
 CREATE TABLE Products (product_id INTEGER PRIMARY KEY, brand TEXT, name TEXT, title_ru TEXT, category TEXT,
     skin_types TEXT, concerns TEXT, key_ingredients TEXT, price_kzt INTEGER, old_price_kzt INTEGER,
-    stock_qty INTEGER, image_url TEXT, description TEXT);
+    stock_qty INTEGER, image_url TEXT, description TEXT, supplier_id INTEGER REFERENCES Suppliers(supplier_id),
+    cost_kzt INTEGER, reorder_point INTEGER);
 CREATE TABLE Orders (order_id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES Customers(customer_id),
-    order_date TEXT, channel TEXT, total_kzt INTEGER, status TEXT);
+    order_date TEXT, channel TEXT, total_kzt INTEGER, status TEXT, payment_status TEXT, payment_method TEXT,
+    promo_code TEXT, discount_kzt INTEGER);
+CREATE TABLE OrderStatusHistory (history_id INTEGER PRIMARY KEY, order_id INTEGER REFERENCES Orders(order_id),
+    status TEXT, changed_at TEXT, changed_by TEXT);
+CREATE TABLE PurchaseOrders (po_id INTEGER PRIMARY KEY, supplier_id INTEGER REFERENCES Suppliers(supplier_id),
+    product_id INTEGER REFERENCES Products(product_id), quantity INTEGER, unit_cost_kzt INTEGER, status TEXT,
+    created_at TEXT, expected_at TEXT, received_at TEXT);
+CREATE TABLE Promotions (promo_id INTEGER PRIMARY KEY, segment TEXT, code TEXT UNIQUE, discount_pct INTEGER,
+    active INTEGER, created_at TEXT, message TEXT);
+CREATE TABLE Users (user_id INTEGER PRIMARY KEY, username TEXT UNIQUE, role TEXT, customer_id INTEGER
+    REFERENCES Customers(customer_id), display_name TEXT, salt TEXT, password_hash TEXT);
 CREATE TABLE OrderItems (item_id INTEGER PRIMARY KEY, order_id INTEGER REFERENCES Orders(order_id),
     product_id INTEGER REFERENCES Products(product_id), quantity INTEGER, unit_price_kzt INTEGER);
 CREATE TABLE ChatSessions (session_id INTEGER PRIMARY KEY, customer_id INTEGER REFERENCES Customers(customer_id),
@@ -213,8 +379,15 @@ def main():
     profiles = build_profiles(customers)
     orders, items = build_orders(customers, products)
     sessions, recs, handoffs = build_chats(customers, profiles, products, orders, items)
-    tables = {"Customers": customers, "SkinProfiles": profiles, "Products": products, "Orders": orders,
-              "OrderItems": items, "ChatSessions": sessions, "Recommendations": recs, "Handoffs": handoffs}
+    suppliers, brand_to_sup = build_suppliers(products)
+    extend_products(products, brand_to_sup)
+    add_recent_orders(customers, products, orders, items)
+    history = extend_orders(orders)
+    pos = build_purchase_orders(products, suppliers)
+    tables = {"Customers": customers, "SkinProfiles": profiles, "Suppliers": suppliers, "Products": products,
+              "Orders": orders, "OrderItems": items, "OrderStatusHistory": history, "PurchaseOrders": pos,
+              "Promotions": build_promotions(), "Users": build_users(customers),
+              "ChatSessions": sessions, "Recommendations": recs, "Handoffs": handoffs}
 
     if os.path.exists(DB_PATH):
         os.remove(DB_PATH)

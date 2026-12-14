@@ -1,446 +1,460 @@
-order_id,customer_id,order_date,channel,total_kzt,status
-1,1,2026-07-04 15:19,app,10395,delivered
-2,1,2026-08-09 17:14,store,72270,delivered
-3,1,2026-08-20 16:58,website,25350,issued
-4,1,2026-06-07 08:22,store,7050,issued
-5,2,2026-09-05 04:19,website,2660,delivered
-6,2,2026-08-11 05:41,store,3920,delivered
-7,3,2026-10-21 21:57,store,35300,delivered
-8,4,2026-11-16 00:32,store,34955,issued
-9,4,2026-11-05 23:19,website,5545,delivered
-10,4,2026-07-03 16:41,website,720,delivered
-11,4,2026-11-22 19:01,app,39150,issued
-12,5,2026-06-25 15:20,app,23140,delivered
-13,5,2026-08-16 06:07,website,720,delivered
-14,5,2026-11-02 07:05,store,108375,delivered
-15,5,2026-09-22 00:06,store,7125,delivered
-16,5,2026-08-09 13:26,website,57455,delivered
-17,6,2026-06-26 08:36,store,26625,delivered
-18,7,2026-06-04 03:52,website,8600,delivered
-19,7,2026-07-10 06:52,app,23720,delivered
-20,9,2026-06-11 01:20,website,1710,issued
-21,9,2026-06-18 17:01,store,15912,delivered
-22,10,2026-10-14 01:43,store,24130,delivered
-23,10,2026-06-14 18:05,store,24900,delivered
-24,11,2026-06-27 15:04,app,24900,issued
-25,13,2026-07-02 20:50,website,15295,delivered
-26,13,2026-10-12 07:37,store,10355,delivered
-27,14,2026-08-14 13:43,website,8400,delivered
-28,14,2026-06-17 08:37,store,720,issued
-29,14,2026-10-06 20:23,website,23725,issued
-30,15,2026-08-14 22:21,store,14475,delivered
-31,15,2026-06-03 08:14,app,31490,issued
-32,15,2026-10-28 14:10,website,10260,delivered
-33,16,2026-08-17 06:41,app,9900,delivered
-34,16,2026-10-03 09:07,store,4320,delivered
-35,16,2026-07-10 10:58,store,13570,issued
-36,16,2026-10-14 16:03,store,9120,delivered
-37,17,2026-09-27 05:21,store,9285,issued
-38,18,2026-08-07 07:45,store,720,delivered
-39,18,2026-07-23 04:31,website,14185,delivered
-40,18,2026-09-20 23:23,store,35555,issued
-41,19,2026-10-29 03:58,store,4570,delivered
-42,21,2026-08-31 14:34,store,104400,cancelled
-43,21,2026-11-03 22:47,store,64275,issued
-44,21,2026-06-24 04:26,store,65050,issued
-45,21,2026-08-17 20:26,app,29620,issued
-46,22,2026-08-28 16:35,store,9536,issued
-47,23,2026-08-11 12:16,store,23887,issued
-48,23,2026-11-29 01:17,store,9300,issued
-49,23,2026-06-02 20:42,website,3407,delivered
-50,25,2026-06-19 01:32,website,18600,delivered
-51,25,2026-08-12 07:56,website,5850,delivered
-52,25,2026-08-16 13:48,website,5545,cancelled
-53,25,2026-07-21 16:18,store,16800,delivered
-54,25,2026-06-22 03:51,website,3425,delivered
-55,26,2026-10-28 14:01,store,1710,issued
-56,28,2026-10-15 20:09,store,14275,delivered
-57,28,2026-08-09 01:52,store,1900,delivered
-58,28,2026-06-07 00:51,app,58282,delivered
-59,30,2026-07-09 11:22,store,15200,issued
-60,30,2026-06-13 12:27,store,15675,delivered
-61,30,2026-11-05 01:41,website,7840,delivered
-62,31,2026-10-19 16:05,store,2120,delivered
-63,31,2026-11-24 09:00,store,2375,delivered
-64,31,2026-09-28 19:19,website,720,issued
-65,31,2026-06-18 00:48,store,24900,issued
-66,32,2026-11-03 18:22,store,3640,issued
-67,32,2026-09-14 17:38,store,14090,delivered
-68,32,2026-06-06 16:33,website,35643,cancelled
-69,33,2026-07-22 18:06,website,2850,issued
-70,34,2026-08-15 10:10,app,9285,issued
-71,34,2026-10-14 11:10,website,2120,delivered
-72,35,2026-07-07 13:13,store,25692,delivered
-73,35,2026-07-13 11:43,store,12977,issued
-74,36,2026-10-18 05:10,store,24120,delivered
-75,37,2026-06-22 12:55,store,10370,delivered
-76,37,2026-07-29 14:19,store,8600,delivered
-77,37,2026-09-03 14:30,website,13560,delivered
-78,38,2026-06-25 17:29,website,1234,issued
-79,39,2026-09-19 04:39,app,6560,cancelled
-80,40,2026-11-29 21:16,store,13585,delivered
-81,41,2026-11-19 21:53,store,20755,delivered
-82,41,2026-06-01 05:58,store,13585,cancelled
-83,41,2026-09-04 17:55,app,36939,issued
-84,41,2026-07-02 14:02,website,2580,delivered
-85,41,2026-06-15 09:47,app,1080,delivered
-86,42,2026-08-05 14:57,app,13520,issued
-87,42,2026-06-11 09:35,store,26600,delivered
-88,42,2026-11-27 17:29,store,1440,delivered
-89,42,2026-09-04 07:59,store,58400,delivered
-90,43,2026-09-02 06:29,website,1705,issued
-91,43,2026-08-31 22:59,app,50910,delivered
-92,43,2026-08-15 06:00,website,1692,delivered
-93,44,2026-07-14 22:21,store,109945,delivered
-94,45,2026-10-25 21:20,store,24625,delivered
-95,46,2026-11-19 04:48,store,720,issued
-96,46,2026-09-06 11:57,website,107775,delivered
-97,46,2026-07-12 03:28,app,11940,delivered
-98,46,2026-09-30 19:05,app,720,issued
-99,47,2026-09-17 00:50,store,4400,delivered
-100,47,2026-06-03 09:37,app,6620,issued
-101,47,2026-06-20 10:59,website,58290,issued
-102,48,2026-07-04 10:30,store,23340,issued
-103,48,2026-08-16 20:31,store,33825,delivered
-104,49,2026-07-25 10:30,store,58150,delivered
-105,49,2026-07-23 07:35,website,39150,delivered
-106,49,2026-09-09 07:04,store,35375,issued
-107,50,2026-07-04 17:40,store,9536,delivered
-108,50,2026-11-26 06:20,store,7125,issued
-109,51,2026-06-25 01:17,website,18470,cancelled
-110,51,2026-09-16 01:24,store,8600,delivered
-111,52,2026-06-06 07:55,store,17200,issued
-112,52,2026-07-13 23:34,store,14020,issued
-113,52,2026-10-11 11:16,app,5850,issued
-114,54,2026-07-30 07:32,website,8216,delivered
-115,55,2026-09-10 02:20,store,28390,cancelled
-116,56,2026-09-24 07:10,store,26520,delivered
-117,56,2026-07-24 18:22,store,720,delivered
-118,56,2026-06-12 00:35,store,56680,issued
-119,57,2026-08-21 06:39,store,2580,cancelled
-120,57,2026-08-06 15:16,website,20560,issued
-121,57,2026-07-29 07:00,store,3685,delivered
-122,57,2026-10-27 03:27,website,42810,issued
-123,57,2026-07-21 14:17,store,41157,issued
-124,58,2026-11-20 17:01,store,24130,delivered
-125,58,2026-06-11 11:56,store,173272,cancelled
-126,58,2026-11-15 11:02,store,33450,delivered
-127,58,2026-08-27 18:43,store,3535,delivered
-128,59,2026-06-26 03:04,website,61800,delivered
-129,59,2026-10-20 21:07,store,3964,issued
-130,59,2026-06-04 11:29,store,35245,delivered
-131,60,2026-07-03 10:22,website,1820,delivered
-132,61,2026-08-05 14:25,website,24900,issued
-133,61,2026-07-07 14:07,store,53400,delivered
-134,61,2026-07-12 00:13,app,14110,issued
-135,62,2026-10-28 18:17,website,1900,delivered
-136,63,2026-06-10 08:47,website,56475,delivered
-137,64,2026-10-01 09:27,website,4245,issued
-138,65,2026-06-27 15:13,website,1895,issued
-139,66,2026-09-05 15:37,website,9536,issued
-140,67,2026-08-19 13:36,store,3920,issued
-141,67,2026-09-02 08:03,website,617,delivered
-142,67,2026-09-20 11:44,store,111525,issued
-143,67,2026-10-04 02:49,app,720,delivered
-144,67,2026-11-17 17:47,website,720,issued
-145,68,2026-11-13 07:05,store,6105,delivered
-146,69,2026-09-29 17:49,store,7125,delivered
-147,70,2026-08-28 15:37,store,3060,delivered
-148,71,2026-07-03 09:14,app,11090,issued
-149,72,2026-09-02 17:25,app,16550,issued
-150,73,2026-10-20 05:21,app,29175,delivered
-151,73,2026-10-15 19:31,store,71820,delivered
-152,73,2026-09-02 13:57,website,3060,issued
-153,73,2026-09-28 00:23,app,8600,delivered
-154,74,2026-10-24 21:55,store,9120,delivered
-155,74,2026-09-15 21:29,store,61620,issued
-156,76,2026-09-05 13:55,store,3715,delivered
-157,76,2026-11-01 17:58,website,8760,delivered
-158,77,2026-11-06 13:34,website,21080,issued
-159,78,2026-08-10 13:04,website,11695,delivered
-160,78,2026-11-03 07:51,website,2375,delivered
-161,79,2026-11-07 14:02,store,37920,delivered
-162,79,2026-07-12 20:43,app,7125,delivered
-163,79,2026-11-27 22:23,store,27917,delivered
-164,79,2026-06-01 20:12,app,1900,delivered
-165,80,2026-10-30 16:06,app,18930,delivered
-166,80,2026-08-21 07:07,app,60620,delivered
-167,81,2026-10-24 07:55,website,45410,issued
-168,82,2026-07-10 00:12,website,720,issued
-169,82,2026-10-16 22:41,store,15445,issued
-170,82,2026-09-18 04:24,website,40800,issued
-171,82,2026-11-18 09:20,store,4357,delivered
-172,84,2026-07-26 15:43,website,109945,issued
-173,86,2026-11-16 13:20,store,37035,issued
-174,86,2026-10-08 00:45,store,1692,cancelled
-175,86,2026-07-31 17:04,app,70294,delivered
-176,87,2026-10-16 18:43,website,33164,delivered
-177,88,2026-07-07 07:22,website,37070,delivered
-178,89,2026-08-30 13:15,store,8240,delivered
-179,89,2026-09-28 12:56,app,11385,delivered
-180,89,2026-09-11 00:31,website,8600,issued
-181,90,2026-08-18 08:03,store,18620,issued
-182,91,2026-10-25 03:37,store,18111,delivered
-183,92,2026-07-18 08:19,app,30382,issued
-184,92,2026-08-12 19:25,website,7050,delivered
-185,93,2026-09-08 18:55,store,7125,cancelled
-186,93,2026-06-02 10:09,store,20595,delivered
-187,93,2026-10-15 11:01,store,10075,delivered
-188,93,2026-07-19 21:58,store,17345,delivered
-189,94,2026-06-23 23:20,store,13585,issued
-190,95,2026-11-28 05:00,store,720,delivered
-191,95,2026-10-27 14:26,store,28412,delivered
-192,95,2026-09-14 23:15,website,23340,issued
-193,96,2026-10-04 19:37,app,2465,issued
-194,96,2026-06-01 23:26,store,15090,delivered
-195,96,2026-10-19 23:06,website,11460,issued
-196,96,2026-07-06 17:28,store,640,delivered
-197,96,2026-11-13 11:46,website,22705,delivered
-198,97,2026-06-20 01:39,store,23850,delivered
-199,98,2026-07-26 08:50,store,13825,issued
-200,98,2026-06-30 14:12,website,28215,delivered
-201,99,2026-10-03 10:31,website,58400,issued
-202,99,2026-08-29 21:01,app,1710,delivered
-203,99,2026-06-16 22:01,website,31950,issued
-204,100,2026-11-12 23:21,app,2120,issued
-205,100,2026-07-12 07:32,website,28564,delivered
-206,100,2026-10-21 09:05,website,51827,issued
-207,101,2026-09-28 05:36,website,48825,issued
-208,101,2026-06-29 09:20,website,15675,delivered
-209,101,2026-07-16 10:36,store,13300,issued
-210,102,2026-11-19 04:19,app,24120,cancelled
-211,103,2026-10-23 01:32,store,18914,delivered
-212,103,2026-09-23 02:46,store,8817,delivered
-213,104,2026-08-06 23:58,website,22800,delivered
-214,105,2026-07-15 15:50,store,2375,delivered
-215,105,2026-10-18 06:52,store,57425,delivered
-216,105,2026-07-11 21:57,store,7090,issued
-217,105,2026-09-08 13:05,store,104400,delivered
-218,106,2026-09-25 09:12,app,8390,delivered
-219,107,2026-06-28 17:05,store,10015,delivered
-220,108,2026-07-15 15:00,website,5850,delivered
-221,108,2026-09-06 22:29,app,118650,issued
-222,109,2026-10-25 02:21,store,11400,issued
-223,109,2026-06-01 05:35,store,24620,delivered
-224,109,2026-11-01 07:35,website,40765,issued
-225,109,2026-06-17 06:37,app,18914,delivered
-226,110,2026-09-21 05:36,website,2375,issued
-227,110,2026-08-01 08:12,website,25800,issued
-228,110,2026-11-14 00:28,store,8930,cancelled
-229,111,2026-09-16 04:59,store,16945,delivered
-230,112,2026-10-15 23:50,store,49800,issued
-231,113,2026-10-14 19:01,store,47245,issued
-232,113,2026-07-02 05:05,website,1982,issued
-233,113,2026-09-25 13:20,store,13585,delivered
-234,114,2026-11-28 17:18,website,8320,delivered
-235,114,2026-10-06 13:18,store,14640,delivered
-236,115,2026-07-17 11:01,store,42100,delivered
-237,116,2026-09-09 12:51,website,20520,delivered
-238,117,2026-09-22 04:39,store,720,cancelled
-239,117,2026-08-18 10:34,store,10005,delivered
-240,117,2026-06-23 17:18,store,7770,issued
-241,118,2026-10-28 12:18,store,101270,delivered
-242,118,2026-09-22 22:48,store,17410,issued
-243,118,2026-08-01 07:24,store,6880,delivered
-244,118,2026-07-19 04:57,website,36900,issued
-245,118,2026-11-28 20:37,store,10355,issued
-246,119,2026-10-11 15:30,app,31136,delivered
-247,120,2026-08-09 03:12,website,25800,delivered
-248,120,2026-09-04 15:59,app,12850,delivered
-249,120,2026-11-19 01:41,app,23755,delivered
-250,121,2026-11-03 04:52,store,8930,delivered
-251,121,2026-10-29 15:58,app,12065,delivered
-252,122,2026-07-11 22:10,store,24900,issued
-253,122,2026-09-15 12:29,store,720,issued
-254,123,2026-07-11 21:09,store,9350,delivered
-255,124,2026-09-20 19:51,store,25620,issued
-256,124,2026-11-03 08:26,store,124976,issued
-257,125,2026-10-31 11:55,website,640,issued
-258,125,2026-10-13 02:09,store,10355,delivered
-259,126,2026-08-04 23:36,store,58400,issued
-260,126,2026-06-04 20:26,store,31730,cancelled
-261,127,2026-10-05 01:10,store,720,issued
-262,128,2026-11-20 17:59,website,720,cancelled
-263,128,2026-10-03 09:19,app,54880,issued
-264,130,2026-08-01 12:45,store,25320,issued
-265,131,2026-08-27 10:29,website,17200,delivered
-266,132,2026-10-23 10:42,store,12250,delivered
-267,133,2026-06-06 02:52,store,9080,delivered
-268,133,2026-08-15 16:48,app,17290,delivered
-269,133,2026-09-11 06:47,store,7280,delivered
-270,133,2026-11-17 02:40,store,720,delivered
-271,134,2026-09-23 17:28,store,8265,issued
-272,134,2026-07-15 02:29,store,17385,delivered
-273,134,2026-11-06 07:56,store,29090,issued
-274,134,2026-10-25 16:45,store,2465,issued
-275,135,2026-09-15 10:51,website,11460,delivered
-276,135,2026-10-17 19:51,store,20160,issued
-277,136,2026-09-28 01:47,website,1440,delivered
-278,136,2026-06-14 07:03,store,720,delivered
-279,137,2026-09-04 12:52,website,1820,cancelled
-280,137,2026-06-20 20:37,store,4100,issued
-281,138,2026-09-04 20:14,store,4245,issued
-282,139,2026-11-01 16:18,store,9600,cancelled
-283,139,2026-10-29 14:48,store,18914,delivered
-284,139,2026-11-06 16:39,website,1982,issued
-285,139,2026-10-28 18:10,store,26995,cancelled
-286,139,2026-10-11 07:45,store,36640,delivered
-287,140,2026-06-11 02:44,store,21235,delivered
-288,141,2026-06-02 17:36,website,29316,issued
-289,142,2026-10-26 11:48,app,9820,issued
-290,143,2026-09-17 10:06,store,17775,delivered
-291,144,2026-06-08 16:01,store,13585,delivered
-292,144,2026-09-19 01:01,store,15865,delivered
-293,144,2026-09-25 06:03,app,30035,delivered
-294,146,2026-07-07 00:39,store,42170,delivered
-295,146,2026-09-05 14:44,store,5040,delivered
-296,147,2026-11-10 04:16,store,17661,issued
-297,147,2026-09-04 03:08,store,720,delivered
-298,148,2026-11-26 20:20,store,19350,issued
-299,148,2026-10-03 01:34,store,40800,issued
-300,148,2026-09-28 19:07,store,3920,issued
-301,150,2026-06-20 15:44,store,14310,delivered
-302,151,2026-10-24 11:29,store,30075,delivered
-303,151,2026-11-01 21:08,store,36900,issued
-304,152,2026-11-29 06:31,website,10355,cancelled
-305,152,2026-08-20 01:39,website,42120,delivered
-306,153,2026-07-20 08:08,app,18287,delivered
-307,153,2026-07-26 05:46,website,31650,delivered
-308,153,2026-11-14 03:56,store,1440,delivered
-309,154,2026-06-19 07:24,store,4275,delivered
-310,154,2026-07-19 12:25,app,720,delivered
-311,155,2026-10-19 12:07,website,11400,issued
-312,155,2026-09-20 21:26,website,7845,delivered
-313,155,2026-11-27 00:13,website,25935,issued
-314,155,2026-10-05 18:10,store,4157,delivered
-315,156,2026-10-14 11:50,store,1900,cancelled
-316,156,2026-10-25 04:29,app,17700,delivered
-317,157,2026-09-19 23:06,store,59605,delivered
-318,158,2026-09-02 09:15,website,36525,issued
-319,158,2026-07-18 19:35,website,720,delivered
-320,159,2026-10-09 10:34,store,8930,delivered
-321,159,2026-06-05 16:48,website,35265,delivered
-322,159,2026-06-09 17:08,store,28186,issued
-323,159,2026-09-29 14:04,store,5477,delivered
-324,160,2026-07-10 13:46,store,720,issued
-325,161,2026-10-08 18:19,website,3230,delivered
-326,161,2026-11-01 05:53,store,130820,delivered
-327,161,2026-10-07 17:43,website,111820,cancelled
-328,161,2026-10-16 19:23,store,10355,issued
-329,161,2026-07-09 14:49,store,25289,issued
-330,163,2026-09-04 03:15,store,8600,issued
-331,163,2026-07-29 16:56,store,9900,delivered
-332,163,2026-08-15 04:20,store,24825,delivered
-333,163,2026-10-10 15:41,store,57425,cancelled
-334,164,2026-09-14 06:59,store,24900,issued
-335,164,2026-06-27 19:38,store,6460,delivered
-336,164,2026-10-28 12:41,app,8600,issued
-337,164,2026-06-23 23:43,app,104400,issued
-338,165,2026-08-19 20:34,store,720,delivered
-339,165,2026-06-06 02:05,store,10020,delivered
-340,165,2026-10-30 10:15,store,9900,delivered
-341,165,2026-07-06 17:23,website,50221,cancelled
-342,166,2026-07-14 05:10,app,36136,cancelled
-343,166,2026-09-04 03:17,app,42579,issued
-344,166,2026-10-18 20:22,website,7050,issued
-345,166,2026-09-10 02:24,website,21080,delivered
-346,167,2026-08-16 19:40,store,45455,delivered
-347,167,2026-10-29 05:35,app,20452,delivered
-348,167,2026-06-28 14:53,store,18287,delivered
-349,167,2026-09-22 16:23,store,51854,issued
-350,167,2026-07-10 05:04,website,32525,issued
-351,168,2026-08-27 06:20,store,9080,cancelled
-352,169,2026-09-15 20:47,store,7070,issued
-353,169,2026-06-30 03:28,website,104400,issued
-354,170,2026-10-28 06:04,store,19435,issued
-355,172,2026-11-04 19:00,store,16762,issued
-356,172,2026-08-19 15:26,store,1982,delivered
-357,173,2026-11-08 05:57,store,8600,issued
-358,173,2026-11-13 19:07,store,720,delivered
-359,174,2026-07-02 07:52,app,26625,delivered
-360,175,2026-11-22 06:47,store,10260,issued
-361,175,2026-08-31 10:09,store,720,delivered
-362,175,2026-07-11 14:14,store,62775,issued
-363,176,2026-07-26 18:23,app,3280,issued
-364,176,2026-11-28 00:37,website,14475,issued
-365,176,2026-07-05 22:25,store,20565,delivered
-366,176,2026-11-03 06:14,website,46530,issued
-367,177,2026-10-12 23:42,website,10260,delivered
-368,178,2026-10-12 04:13,store,24600,issued
-369,180,2026-08-05 14:53,store,31203,issued
-370,181,2026-10-31 05:39,store,5225,delivered
-371,181,2026-07-11 10:34,store,20465,issued
-372,182,2026-09-12 17:53,store,36280,issued
-373,183,2026-06-07 03:23,store,24900,delivered
-374,183,2026-07-29 18:21,store,1710,delivered
-375,183,2026-07-10 05:50,store,38530,delivered
-376,184,2026-07-31 06:22,app,73140,issued
-377,184,2026-10-19 16:44,store,19080,delivered
-378,186,2026-09-24 09:34,website,25230,delivered
-379,186,2026-10-03 01:15,website,44201,issued
-380,186,2026-07-01 13:59,store,3964,issued
-381,186,2026-09-14 08:22,store,3280,issued
-382,187,2026-07-04 06:11,store,50635,delivered
-383,187,2026-11-23 09:38,store,28860,delivered
-384,187,2026-09-24 02:26,website,13965,issued
-385,188,2026-11-27 04:29,store,20660,issued
-386,188,2026-07-31 06:31,store,30019,issued
-387,189,2026-08-16 03:12,app,13585,issued
-388,189,2026-06-06 21:02,store,2660,delivered
-389,190,2026-09-26 08:53,website,8945,delivered
-390,191,2026-07-29 15:58,store,36900,delivered
-391,191,2026-07-01 21:05,store,19420,cancelled
-392,192,2026-10-13 18:53,store,2067,issued
-393,192,2026-06-23 04:46,website,19227,delivered
-394,193,2026-06-22 02:47,store,3892,delivered
-395,193,2026-11-20 06:56,website,105017,delivered
-396,193,2026-08-26 19:54,website,3280,issued
-397,193,2026-11-26 08:31,website,34125,issued
-398,193,2026-06-13 02:51,app,45410,delivered
-399,194,2026-06-22 07:13,app,28340,delivered
-400,194,2026-09-14 20:26,store,9285,delivered
-401,195,2026-11-11 02:30,app,1440,issued
-402,196,2026-06-04 01:12,store,11925,cancelled
-403,197,2026-11-04 11:57,store,42160,issued
-404,198,2026-08-28 05:37,website,18287,delivered
-405,198,2026-06-02 10:37,store,28020,issued
-406,198,2026-06-08 08:27,store,19180,delivered
-407,198,2026-09-11 05:14,website,35370,delivered
-408,199,2026-06-16 03:53,app,14440,delivered
-409,199,2026-08-28 03:57,store,15209,delivered
-410,199,2026-11-02 23:59,store,3425,issued
-411,200,2026-09-18 11:03,website,15646,issued
-412,200,2026-07-27 15:40,website,2425,delivered
-413,200,2026-07-19 22:38,website,2375,delivered
-414,201,2026-11-24 17:31,website,114090,issued
-415,201,2026-07-06 02:37,store,10710,issued
-416,201,2026-11-10 15:33,website,5730,delivered
-417,202,2026-07-11 22:39,website,69240,delivered
-418,203,2026-07-29 12:28,store,11250,issued
-419,204,2026-09-12 00:02,store,12392,cancelled
-420,206,2026-11-11 22:26,store,720,delivered
-421,206,2026-10-06 01:27,store,26147,delivered
-422,207,2026-07-05 22:28,website,2465,issued
-423,210,2026-07-13 14:33,store,11185,delivered
-424,211,2026-07-13 02:28,app,56225,issued
-425,211,2026-07-06 21:05,store,10600,issued
-426,212,2026-11-23 10:06,store,24840,issued
-427,213,2026-06-12 15:53,store,720,delivered
-428,214,2026-08-16 05:48,store,9675,delivered
-429,214,2026-09-28 05:17,store,16395,issued
-430,214,2026-08-26 13:57,store,14475,issued
-431,214,2026-10-08 01:17,app,104400,issued
-432,214,2026-09-09 01:51,store,22652,issued
-433,215,2026-06-01 15:24,store,11400,delivered
-434,215,2026-08-04 17:56,app,42600,delivered
-435,215,2026-08-06 00:48,store,25289,delivered
-436,216,2026-08-14 14:19,store,20520,delivered
-437,218,2026-06-28 04:10,website,1705,issued
-438,218,2026-06-13 05:34,store,16185,delivered
-439,219,2026-06-11 21:13,store,3920,delivered
-440,219,2026-09-10 13:54,website,7050,issued
-441,219,2026-06-08 03:51,app,13315,delivered
-442,219,2026-06-26 08:20,website,3800,issued
-443,219,2026-09-27 16:31,store,13585,delivered
-444,220,2026-07-13 19:56,website,9536,issued
-445,220,2026-10-10 17:33,app,24130,issued
+order_id,customer_id,order_date,channel,total_kzt,status,payment_status,payment_method,promo_code,discount_kzt
+1,1,2026-07-04 15:19,app,10395,delivered,paid,Kaspi QR,,0
+2,1,2026-08-09 17:14,store,72270,delivered,paid,cash in store,,0
+3,1,2026-08-20 16:58,website,25350,delivered,paid,card,,0
+4,1,2026-06-07 08:22,store,7050,delivered,paid,cash in store,,0
+5,2,2026-09-05 04:19,website,2660,delivered,paid,Kaspi QR,,0
+6,2,2026-08-11 05:41,store,3920,delivered,paid,cash in store,,0
+7,3,2026-10-21 21:57,store,35300,delivered,paid,cash in store,,0
+8,4,2026-11-16 00:32,store,34955,delivered,paid,cash in store,,0
+9,4,2026-11-05 23:19,website,5545,delivered,paid,Kaspi QR,,0
+10,4,2026-07-03 16:41,website,720,delivered,paid,Kaspi QR,,0
+11,4,2026-11-22 19:01,app,39150,paid,paid,card,,0
+12,5,2026-06-25 15:20,app,23140,delivered,paid,Kaspi QR,,0
+13,5,2026-08-16 06:07,website,720,delivered,paid,card,,0
+14,5,2026-11-02 07:05,store,108375,delivered,paid,cash in store,,0
+15,5,2026-09-22 00:06,store,7125,delivered,paid,cash in store,,0
+16,5,2026-08-09 13:26,website,57455,delivered,paid,card,,0
+17,6,2026-06-26 08:36,store,26625,delivered,paid,cash in store,,0
+18,7,2026-06-04 03:52,website,8600,delivered,paid,Kaspi QR,,0
+19,7,2026-07-10 06:52,app,23720,delivered,paid,card,,0
+20,9,2026-06-11 01:20,website,1710,delivered,paid,Kaspi QR,,0
+21,9,2026-06-18 17:01,store,15912,delivered,paid,cash in store,,0
+22,10,2026-10-14 01:43,store,24130,delivered,paid,cash in store,,0
+23,10,2026-06-14 18:05,store,24900,delivered,paid,cash in store,,0
+24,11,2026-06-27 15:04,app,24900,delivered,paid,card,,0
+25,13,2026-07-02 20:50,website,15295,delivered,paid,Kaspi QR,,0
+26,13,2026-10-12 07:37,store,10355,delivered,paid,cash in store,,0
+27,14,2026-08-14 13:43,website,8400,delivered,paid,Kaspi QR,,0
+28,14,2026-06-17 08:37,store,720,delivered,paid,cash in store,,0
+29,14,2026-10-06 20:23,website,23725,delivered,paid,card,,0
+30,15,2026-08-14 22:21,store,14475,delivered,paid,cash in store,,0
+31,15,2026-06-03 08:14,app,31490,delivered,paid,card,,0
+32,15,2026-10-28 14:10,website,10260,delivered,paid,card,,0
+33,16,2026-08-17 06:41,app,9900,delivered,paid,Kaspi QR,,0
+34,16,2026-10-03 09:07,store,4320,delivered,paid,cash in store,,0
+35,16,2026-07-10 10:58,store,13570,delivered,paid,cash in store,,0
+36,16,2026-10-14 16:03,store,9120,delivered,paid,cash in store,,0
+37,17,2026-09-27 05:21,store,9285,delivered,paid,cash in store,,0
+38,18,2026-08-07 07:45,store,720,delivered,paid,cash in store,,0
+39,18,2026-07-23 04:31,website,14185,delivered,paid,card,,0
+40,18,2026-09-20 23:23,store,35555,delivered,paid,cash in store,,0
+41,19,2026-10-29 03:58,store,4570,delivered,paid,cash in store,,0
+42,21,2026-08-31 14:34,store,104400,cancelled,unpaid,cash in store,,0
+43,21,2026-11-03 22:47,store,64275,delivered,paid,cash in store,,0
+44,21,2026-06-24 04:26,store,65050,delivered,paid,cash in store,,0
+45,21,2026-08-17 20:26,app,29620,delivered,paid,Kaspi QR,,0
+46,22,2026-08-28 16:35,store,9536,delivered,paid,cash in store,,0
+47,23,2026-08-11 12:16,store,23887,delivered,paid,cash in store,,0
+48,23,2026-11-29 01:17,store,9300,delivered,paid,cash in store,,0
+49,23,2026-06-02 20:42,website,3407,delivered,paid,Kaspi QR,,0
+50,25,2026-06-19 01:32,website,18600,delivered,paid,Kaspi QR,,0
+51,25,2026-08-12 07:56,website,5850,delivered,paid,card,,0
+52,25,2026-08-16 13:48,website,5545,cancelled,refunded,card,,0
+53,25,2026-07-21 16:18,store,16800,delivered,paid,cash in store,,0
+54,25,2026-06-22 03:51,website,3425,delivered,paid,card,,0
+55,26,2026-10-28 14:01,store,1710,delivered,paid,cash in store,,0
+56,28,2026-10-15 20:09,store,14275,delivered,paid,cash in store,,0
+57,28,2026-08-09 01:52,store,1900,delivered,paid,cash in store,,0
+58,28,2026-06-07 00:51,app,58282,delivered,paid,card,,0
+59,30,2026-07-09 11:22,store,15200,delivered,paid,cash in store,,0
+60,30,2026-06-13 12:27,store,15675,delivered,paid,cash in store,,0
+61,30,2026-11-05 01:41,website,7840,delivered,paid,card,,0
+62,31,2026-10-19 16:05,store,2120,delivered,paid,cash in store,,0
+63,31,2026-11-24 09:00,store,2375,delivered,paid,cash in store,,0
+64,31,2026-09-28 19:19,website,720,delivered,paid,card,,0
+65,31,2026-06-18 00:48,store,24900,delivered,paid,cash in store,,0
+66,32,2026-11-03 18:22,store,3640,delivered,paid,cash in store,,0
+67,32,2026-09-14 17:38,store,14090,delivered,paid,cash in store,,0
+68,32,2026-06-06 16:33,website,35643,cancelled,unpaid,card,,0
+69,33,2026-07-22 18:06,website,2850,delivered,paid,Kaspi QR,,0
+70,34,2026-08-15 10:10,app,9285,delivered,paid,Kaspi QR,,0
+71,34,2026-10-14 11:10,website,2120,delivered,paid,Kaspi QR,,0
+72,35,2026-07-07 13:13,store,25692,delivered,paid,cash in store,,0
+73,35,2026-07-13 11:43,store,12977,delivered,paid,cash in store,,0
+74,36,2026-10-18 05:10,store,24120,delivered,paid,cash in store,,0
+75,37,2026-06-22 12:55,store,10370,delivered,paid,cash in store,,0
+76,37,2026-07-29 14:19,store,8600,delivered,paid,cash in store,,0
+77,37,2026-09-03 14:30,website,13560,delivered,paid,card,,0
+78,38,2026-06-25 17:29,website,1234,delivered,paid,card,,0
+79,39,2026-09-19 04:39,app,6560,cancelled,unpaid,card,,0
+80,40,2026-11-29 21:16,store,13585,delivered,paid,cash in store,,0
+81,41,2026-11-19 21:53,store,20755,delivered,paid,cash in store,,0
+82,41,2026-06-01 05:58,store,13585,cancelled,unpaid,cash in store,,0
+83,41,2026-09-04 17:55,app,36939,delivered,paid,Kaspi QR,,0
+84,41,2026-07-02 14:02,website,2580,delivered,paid,card,,0
+85,41,2026-06-15 09:47,app,1080,delivered,paid,card,,0
+86,42,2026-08-05 14:57,app,13520,delivered,paid,Kaspi QR,,0
+87,42,2026-06-11 09:35,store,26600,delivered,paid,cash in store,,0
+88,42,2026-11-27 17:29,store,1440,delivered,paid,cash in store,,0
+89,42,2026-09-04 07:59,store,58400,delivered,paid,cash in store,,0
+90,43,2026-09-02 06:29,website,1705,delivered,paid,card,,0
+91,43,2026-08-31 22:59,app,50910,delivered,paid,card,,0
+92,43,2026-08-15 06:00,website,1692,delivered,paid,card,,0
+93,44,2026-07-14 22:21,store,109945,delivered,paid,cash in store,,0
+94,45,2026-10-25 21:20,store,24625,delivered,paid,cash in store,,0
+95,46,2026-11-19 04:48,store,720,delivered,paid,cash in store,,0
+96,46,2026-09-06 11:57,website,107775,delivered,paid,card,,0
+97,46,2026-07-12 03:28,app,11940,delivered,paid,card,,0
+98,46,2026-09-30 19:05,app,720,delivered,paid,Kaspi QR,,0
+99,47,2026-09-17 00:50,store,4400,delivered,paid,cash in store,,0
+100,47,2026-06-03 09:37,app,6620,delivered,paid,card,,0
+101,47,2026-06-20 10:59,website,58290,delivered,paid,card,,0
+102,48,2026-07-04 10:30,store,23340,delivered,paid,cash in store,,0
+103,48,2026-08-16 20:31,store,33825,delivered,paid,cash in store,,0
+104,49,2026-07-25 10:30,store,58150,delivered,paid,cash in store,,0
+105,49,2026-07-23 07:35,website,39150,delivered,paid,card,,0
+106,49,2026-09-09 07:04,store,35375,delivered,paid,cash in store,,0
+107,50,2026-07-04 17:40,store,9536,delivered,paid,cash in store,,0
+108,50,2026-11-26 06:20,store,7125,delivered,paid,cash in store,,0
+109,51,2026-06-25 01:17,website,18470,cancelled,unpaid,Kaspi QR,,0
+110,51,2026-09-16 01:24,store,8600,delivered,paid,cash in store,,0
+111,52,2026-06-06 07:55,store,17200,delivered,paid,cash in store,,0
+112,52,2026-07-13 23:34,store,14020,delivered,paid,cash in store,,0
+113,52,2026-10-11 11:16,app,5850,delivered,paid,card,,0
+114,54,2026-07-30 07:32,website,8216,delivered,paid,card,,0
+115,55,2026-09-10 02:20,store,28390,cancelled,refunded,cash in store,,0
+116,56,2026-09-24 07:10,store,26520,delivered,paid,cash in store,,0
+117,56,2026-07-24 18:22,store,720,delivered,paid,cash in store,,0
+118,56,2026-06-12 00:35,store,56680,delivered,paid,cash in store,,0
+119,57,2026-08-21 06:39,store,2580,cancelled,refunded,cash in store,,0
+120,57,2026-08-06 15:16,website,20560,delivered,paid,card,,0
+121,57,2026-07-29 07:00,store,3685,delivered,paid,cash in store,,0
+122,57,2026-10-27 03:27,website,42810,delivered,paid,card,,0
+123,57,2026-07-21 14:17,store,41157,delivered,paid,cash in store,,0
+124,58,2026-11-20 17:01,store,24130,delivered,paid,cash in store,,0
+125,58,2026-06-11 11:56,store,173272,cancelled,refunded,cash in store,,0
+126,58,2026-11-15 11:02,store,33450,delivered,paid,cash in store,,0
+127,58,2026-08-27 18:43,store,3535,delivered,paid,cash in store,,0
+128,59,2026-06-26 03:04,website,61800,delivered,paid,card,,0
+129,59,2026-10-20 21:07,store,3964,delivered,paid,cash in store,,0
+130,59,2026-06-04 11:29,store,35245,delivered,paid,cash in store,,0
+131,60,2026-07-03 10:22,website,1820,delivered,paid,card,,0
+132,61,2026-08-05 14:25,website,24900,delivered,paid,card,,0
+133,61,2026-07-07 14:07,store,53400,delivered,paid,cash in store,,0
+134,61,2026-07-12 00:13,app,14110,delivered,paid,Kaspi QR,,0
+135,62,2026-10-28 18:17,website,1900,delivered,paid,Kaspi QR,,0
+136,63,2026-06-10 08:47,website,56475,delivered,paid,card,,0
+137,64,2026-10-01 09:27,website,4245,delivered,paid,card,,0
+138,65,2026-06-27 15:13,website,1895,delivered,paid,card,,0
+139,66,2026-09-05 15:37,website,9536,delivered,paid,Kaspi QR,,0
+140,67,2026-08-19 13:36,store,3920,delivered,paid,cash in store,,0
+141,67,2026-09-02 08:03,website,617,delivered,paid,card,,0
+142,67,2026-09-20 11:44,store,111525,delivered,paid,cash in store,,0
+143,67,2026-10-04 02:49,app,720,delivered,paid,Kaspi QR,,0
+144,67,2026-11-17 17:47,website,720,delivered,paid,card,,0
+145,68,2026-11-13 07:05,store,6105,delivered,paid,cash in store,,0
+146,69,2026-09-29 17:49,store,7125,delivered,paid,cash in store,,0
+147,70,2026-08-28 15:37,store,3060,delivered,paid,cash in store,,0
+148,71,2026-07-03 09:14,app,11090,delivered,paid,Kaspi QR,,0
+149,72,2026-09-02 17:25,app,16550,delivered,paid,card,,0
+150,73,2026-10-20 05:21,app,29175,delivered,paid,card,,0
+151,73,2026-10-15 19:31,store,71820,delivered,paid,cash in store,,0
+152,73,2026-09-02 13:57,website,3060,delivered,paid,Kaspi QR,,0
+153,73,2026-09-28 00:23,app,8600,delivered,paid,card,,0
+154,74,2026-10-24 21:55,store,9120,delivered,paid,cash in store,,0
+155,74,2026-09-15 21:29,store,61620,delivered,paid,cash in store,,0
+156,76,2026-09-05 13:55,store,3715,delivered,paid,cash in store,,0
+157,76,2026-11-01 17:58,website,8760,delivered,paid,card,,0
+158,77,2026-11-06 13:34,website,21080,delivered,paid,card,,0
+159,78,2026-08-10 13:04,website,11695,delivered,paid,Kaspi QR,,0
+160,78,2026-11-03 07:51,website,2375,delivered,paid,Kaspi QR,,0
+161,79,2026-11-07 14:02,store,37920,delivered,paid,cash in store,,0
+162,79,2026-07-12 20:43,app,7125,delivered,paid,card,,0
+163,79,2026-11-27 22:23,store,27917,delivered,paid,cash in store,,0
+164,79,2026-06-01 20:12,app,1900,delivered,paid,Kaspi QR,,0
+165,80,2026-10-30 16:06,app,18930,delivered,paid,Kaspi QR,,0
+166,80,2026-08-21 07:07,app,60620,delivered,paid,Kaspi QR,,0
+167,81,2026-10-24 07:55,website,45410,delivered,paid,card,,0
+168,82,2026-07-10 00:12,website,720,delivered,paid,card,,0
+169,82,2026-10-16 22:41,store,15445,delivered,paid,cash in store,,0
+170,82,2026-09-18 04:24,website,40800,delivered,paid,card,,0
+171,82,2026-11-18 09:20,store,4357,delivered,paid,cash in store,,0
+172,84,2026-07-26 15:43,website,109945,delivered,paid,card,,0
+173,86,2026-11-16 13:20,store,37035,delivered,paid,cash in store,,0
+174,86,2026-10-08 00:45,store,1692,cancelled,refunded,cash in store,,0
+175,86,2026-07-31 17:04,app,70294,delivered,paid,Kaspi QR,,0
+176,87,2026-10-16 18:43,website,33164,delivered,paid,card,,0
+177,88,2026-07-07 07:22,website,37070,delivered,paid,card,,0
+178,89,2026-08-30 13:15,store,8240,delivered,paid,cash in store,,0
+179,89,2026-09-28 12:56,app,11385,delivered,paid,card,,0
+180,89,2026-09-11 00:31,website,8600,delivered,paid,card,,0
+181,90,2026-08-18 08:03,store,18620,delivered,paid,cash in store,,0
+182,91,2026-10-25 03:37,store,18111,delivered,paid,cash in store,,0
+183,92,2026-07-18 08:19,app,30382,delivered,paid,card,,0
+184,92,2026-08-12 19:25,website,7050,delivered,paid,card,,0
+185,93,2026-09-08 18:55,store,7125,cancelled,refunded,cash in store,,0
+186,93,2026-06-02 10:09,store,20595,delivered,paid,cash in store,,0
+187,93,2026-10-15 11:01,store,10075,delivered,paid,cash in store,,0
+188,93,2026-07-19 21:58,store,17345,delivered,paid,cash in store,,0
+189,94,2026-06-23 23:20,store,13585,delivered,paid,cash in store,,0
+190,95,2026-11-28 05:00,store,720,delivered,paid,cash in store,,0
+191,95,2026-10-27 14:26,store,28412,delivered,paid,cash in store,,0
+192,95,2026-09-14 23:15,website,23340,delivered,paid,Kaspi QR,,0
+193,96,2026-10-04 19:37,app,2465,delivered,paid,card,,0
+194,96,2026-06-01 23:26,store,15090,delivered,paid,cash in store,,0
+195,96,2026-10-19 23:06,website,11460,delivered,paid,card,,0
+196,96,2026-07-06 17:28,store,640,delivered,paid,cash in store,,0
+197,96,2026-11-13 11:46,website,22705,delivered,paid,Kaspi QR,,0
+198,97,2026-06-20 01:39,store,23850,delivered,paid,cash in store,,0
+199,98,2026-07-26 08:50,store,13825,delivered,paid,cash in store,,0
+200,98,2026-06-30 14:12,website,28215,delivered,paid,card,,0
+201,99,2026-10-03 10:31,website,58400,delivered,paid,card,,0
+202,99,2026-08-29 21:01,app,1710,delivered,paid,card,,0
+203,99,2026-06-16 22:01,website,31950,delivered,paid,card,,0
+204,100,2026-11-12 23:21,app,2120,delivered,paid,card,,0
+205,100,2026-07-12 07:32,website,28564,delivered,paid,card,,0
+206,100,2026-10-21 09:05,website,51827,delivered,paid,card,,0
+207,101,2026-09-28 05:36,website,48825,delivered,paid,card,,0
+208,101,2026-06-29 09:20,website,15675,delivered,paid,Kaspi QR,,0
+209,101,2026-07-16 10:36,store,13300,delivered,paid,cash in store,,0
+210,102,2026-11-19 04:19,app,24120,cancelled,refunded,card,,0
+211,103,2026-10-23 01:32,store,18914,delivered,paid,cash in store,,0
+212,103,2026-09-23 02:46,store,8817,delivered,paid,cash in store,,0
+213,104,2026-08-06 23:58,website,22800,delivered,paid,card,,0
+214,105,2026-07-15 15:50,store,2375,delivered,paid,cash in store,,0
+215,105,2026-10-18 06:52,store,57425,delivered,paid,cash in store,,0
+216,105,2026-07-11 21:57,store,7090,delivered,paid,cash in store,,0
+217,105,2026-09-08 13:05,store,104400,delivered,paid,cash in store,,0
+218,106,2026-09-25 09:12,app,8390,delivered,paid,card,,0
+219,107,2026-06-28 17:05,store,10015,delivered,paid,cash in store,,0
+220,108,2026-07-15 15:00,website,5850,delivered,paid,card,,0
+221,108,2026-09-06 22:29,app,118650,delivered,paid,Kaspi QR,,0
+222,109,2026-10-25 02:21,store,11400,delivered,paid,cash in store,,0
+223,109,2026-06-01 05:35,store,24620,delivered,paid,cash in store,,0
+224,109,2026-11-01 07:35,website,40765,delivered,paid,card,,0
+225,109,2026-06-17 06:37,app,18914,delivered,paid,Kaspi QR,,0
+226,110,2026-09-21 05:36,website,2375,delivered,paid,Kaspi QR,,0
+227,110,2026-08-01 08:12,website,25800,delivered,paid,card,,0
+228,110,2026-11-14 00:28,store,8930,cancelled,unpaid,cash in store,,0
+229,111,2026-09-16 04:59,store,16945,delivered,paid,cash in store,,0
+230,112,2026-10-15 23:50,store,49800,delivered,paid,cash in store,,0
+231,113,2026-10-14 19:01,store,47245,delivered,paid,cash in store,,0
+232,113,2026-07-02 05:05,website,1982,delivered,paid,card,,0
+233,113,2026-09-25 13:20,store,13585,delivered,paid,cash in store,,0
+234,114,2026-11-28 17:18,website,8320,shipped,paid,Kaspi QR,,0
+235,114,2026-10-06 13:18,store,14640,delivered,paid,cash in store,,0
+236,115,2026-07-17 11:01,store,42100,delivered,paid,cash in store,,0
+237,116,2026-09-09 12:51,website,20520,delivered,paid,card,,0
+238,117,2026-09-22 04:39,store,720,cancelled,unpaid,cash in store,,0
+239,117,2026-08-18 10:34,store,10005,delivered,paid,cash in store,,0
+240,117,2026-06-23 17:18,store,7770,delivered,paid,cash in store,,0
+241,118,2026-10-28 12:18,store,101270,delivered,paid,cash in store,,0
+242,118,2026-09-22 22:48,store,17410,delivered,paid,cash in store,,0
+243,118,2026-08-01 07:24,store,6880,delivered,paid,cash in store,,0
+244,118,2026-07-19 04:57,website,36900,delivered,paid,card,,0
+245,118,2026-11-28 20:37,store,10355,delivered,paid,cash in store,,0
+246,119,2026-10-11 15:30,app,31136,delivered,paid,card,,0
+247,120,2026-08-09 03:12,website,25800,delivered,paid,Kaspi QR,,0
+248,120,2026-09-04 15:59,app,12850,delivered,paid,Kaspi QR,,0
+249,120,2026-11-19 01:41,app,23755,delivered,paid,card,,0
+250,121,2026-11-03 04:52,store,8930,delivered,paid,cash in store,,0
+251,121,2026-10-29 15:58,app,12065,delivered,paid,card,,0
+252,122,2026-07-11 22:10,store,24900,delivered,paid,cash in store,,0
+253,122,2026-09-15 12:29,store,720,delivered,paid,cash in store,,0
+254,123,2026-07-11 21:09,store,9350,delivered,paid,cash in store,,0
+255,124,2026-09-20 19:51,store,25620,delivered,paid,cash in store,,0
+256,124,2026-11-03 08:26,store,124976,delivered,paid,cash in store,,0
+257,125,2026-10-31 11:55,website,640,delivered,paid,card,,0
+258,125,2026-10-13 02:09,store,10355,delivered,paid,cash in store,,0
+259,126,2026-08-04 23:36,store,58400,delivered,paid,cash in store,,0
+260,126,2026-06-04 20:26,store,31730,cancelled,unpaid,cash in store,,0
+261,127,2026-10-05 01:10,store,720,delivered,paid,cash in store,,0
+262,128,2026-11-20 17:59,website,720,cancelled,refunded,card,,0
+263,128,2026-10-03 09:19,app,54880,delivered,paid,Kaspi QR,,0
+264,130,2026-08-01 12:45,store,25320,delivered,paid,cash in store,,0
+265,131,2026-08-27 10:29,website,17200,delivered,paid,card,,0
+266,132,2026-10-23 10:42,store,12250,delivered,paid,cash in store,,0
+267,133,2026-06-06 02:52,store,9080,delivered,paid,cash in store,,0
+268,133,2026-08-15 16:48,app,17290,delivered,paid,card,,0
+269,133,2026-09-11 06:47,store,7280,delivered,paid,cash in store,,0
+270,133,2026-11-17 02:40,store,720,delivered,paid,cash in store,,0
+271,134,2026-09-23 17:28,store,8265,delivered,paid,cash in store,,0
+272,134,2026-07-15 02:29,store,17385,delivered,paid,cash in store,,0
+273,134,2026-11-06 07:56,store,29090,delivered,paid,cash in store,,0
+274,134,2026-10-25 16:45,store,2465,delivered,paid,cash in store,,0
+275,135,2026-09-15 10:51,website,11460,delivered,paid,card,,0
+276,135,2026-10-17 19:51,store,20160,delivered,paid,cash in store,,0
+277,136,2026-09-28 01:47,website,1440,delivered,paid,card,,0
+278,136,2026-06-14 07:03,store,720,delivered,paid,cash in store,,0
+279,137,2026-09-04 12:52,website,1820,cancelled,unpaid,card,,0
+280,137,2026-06-20 20:37,store,4100,delivered,paid,cash in store,,0
+281,138,2026-09-04 20:14,store,4245,delivered,paid,cash in store,,0
+282,139,2026-11-01 16:18,store,9600,cancelled,unpaid,cash in store,,0
+283,139,2026-10-29 14:48,store,18914,delivered,paid,cash in store,,0
+284,139,2026-11-06 16:39,website,1982,delivered,paid,Kaspi QR,,0
+285,139,2026-10-28 18:10,store,26995,cancelled,refunded,cash in store,,0
+286,139,2026-10-11 07:45,store,36640,delivered,paid,cash in store,,0
+287,140,2026-06-11 02:44,store,21235,delivered,paid,cash in store,,0
+288,141,2026-06-02 17:36,website,29316,delivered,paid,card,,0
+289,142,2026-10-26 11:48,app,9820,delivered,paid,card,,0
+290,143,2026-09-17 10:06,store,17775,delivered,paid,cash in store,,0
+291,144,2026-06-08 16:01,store,13585,delivered,paid,cash in store,,0
+292,144,2026-09-19 01:01,store,15865,delivered,paid,cash in store,,0
+293,144,2026-09-25 06:03,app,30035,delivered,paid,Kaspi QR,,0
+294,146,2026-07-07 00:39,store,42170,delivered,paid,cash in store,,0
+295,146,2026-09-05 14:44,store,5040,delivered,paid,cash in store,,0
+296,147,2026-11-10 04:16,store,17661,delivered,paid,cash in store,,0
+297,147,2026-09-04 03:08,store,720,delivered,paid,cash in store,,0
+298,148,2026-11-26 20:20,store,19350,delivered,paid,cash in store,,0
+299,148,2026-10-03 01:34,store,40800,delivered,paid,cash in store,,0
+300,148,2026-09-28 19:07,store,3920,delivered,paid,cash in store,,0
+301,150,2026-06-20 15:44,store,14310,delivered,paid,cash in store,,0
+302,151,2026-10-24 11:29,store,30075,delivered,paid,cash in store,,0
+303,151,2026-11-01 21:08,store,36900,delivered,paid,cash in store,,0
+304,152,2026-11-29 06:31,website,10355,cancelled,refunded,card,,0
+305,152,2026-08-20 01:39,website,42120,delivered,paid,card,,0
+306,153,2026-07-20 08:08,app,18287,delivered,paid,card,,0
+307,153,2026-07-26 05:46,website,31650,delivered,paid,card,,0
+308,153,2026-11-14 03:56,store,1440,delivered,paid,cash in store,,0
+309,154,2026-06-19 07:24,store,4275,delivered,paid,cash in store,,0
+310,154,2026-07-19 12:25,app,720,delivered,paid,card,,0
+311,155,2026-10-19 12:07,website,11400,delivered,paid,card,,0
+312,155,2026-09-20 21:26,website,7845,delivered,paid,card,,0
+313,155,2026-11-27 00:13,website,25935,paid,paid,Kaspi QR,,0
+314,155,2026-10-05 18:10,store,4157,delivered,paid,cash in store,,0
+315,156,2026-10-14 11:50,store,1900,cancelled,unpaid,cash in store,,0
+316,156,2026-10-25 04:29,app,17700,delivered,paid,Kaspi QR,,0
+317,157,2026-09-19 23:06,store,59605,delivered,paid,cash in store,,0
+318,158,2026-09-02 09:15,website,36525,delivered,paid,card,,0
+319,158,2026-07-18 19:35,website,720,delivered,paid,Kaspi QR,,0
+320,159,2026-10-09 10:34,store,8930,delivered,paid,cash in store,,0
+321,159,2026-06-05 16:48,website,35265,delivered,paid,Kaspi QR,,0
+322,159,2026-06-09 17:08,store,28186,delivered,paid,cash in store,,0
+323,159,2026-09-29 14:04,store,5477,delivered,paid,cash in store,,0
+324,160,2026-07-10 13:46,store,720,delivered,paid,cash in store,,0
+325,161,2026-10-08 18:19,website,3230,delivered,paid,card,,0
+326,161,2026-11-01 05:53,store,130820,delivered,paid,cash in store,,0
+327,161,2026-10-07 17:43,website,111820,cancelled,unpaid,card,,0
+328,161,2026-10-16 19:23,store,10355,delivered,paid,cash in store,,0
+329,161,2026-07-09 14:49,store,25289,delivered,paid,cash in store,,0
+330,163,2026-09-04 03:15,store,8600,delivered,paid,cash in store,,0
+331,163,2026-07-29 16:56,store,9900,delivered,paid,cash in store,,0
+332,163,2026-08-15 04:20,store,24825,delivered,paid,cash in store,,0
+333,163,2026-10-10 15:41,store,57425,cancelled,unpaid,cash in store,,0
+334,164,2026-09-14 06:59,store,24900,delivered,paid,cash in store,,0
+335,164,2026-06-27 19:38,store,6460,delivered,paid,cash in store,,0
+336,164,2026-10-28 12:41,app,8600,delivered,paid,card,,0
+337,164,2026-06-23 23:43,app,104400,delivered,paid,card,,0
+338,165,2026-08-19 20:34,store,720,delivered,paid,cash in store,,0
+339,165,2026-06-06 02:05,store,10020,delivered,paid,cash in store,,0
+340,165,2026-10-30 10:15,store,9900,delivered,paid,cash in store,,0
+341,165,2026-07-06 17:23,website,50221,cancelled,refunded,Kaspi QR,,0
+342,166,2026-07-14 05:10,app,36136,cancelled,refunded,card,,0
+343,166,2026-09-04 03:17,app,42579,delivered,paid,card,,0
+344,166,2026-10-18 20:22,website,7050,delivered,paid,Kaspi QR,,0
+345,166,2026-09-10 02:24,website,21080,delivered,paid,card,,0
+346,167,2026-08-16 19:40,store,45455,delivered,paid,cash in store,,0
+347,167,2026-10-29 05:35,app,20452,delivered,paid,Kaspi QR,,0
+348,167,2026-06-28 14:53,store,18287,delivered,paid,cash in store,,0
+349,167,2026-09-22 16:23,store,51854,delivered,paid,cash in store,,0
+350,167,2026-07-10 05:04,website,32525,delivered,paid,Kaspi QR,,0
+351,168,2026-08-27 06:20,store,9080,cancelled,unpaid,cash in store,,0
+352,169,2026-09-15 20:47,store,7070,delivered,paid,cash in store,,0
+353,169,2026-06-30 03:28,website,104400,delivered,paid,Kaspi QR,,0
+354,170,2026-10-28 06:04,store,19435,delivered,paid,cash in store,,0
+355,172,2026-11-04 19:00,store,16762,delivered,paid,cash in store,,0
+356,172,2026-08-19 15:26,store,1982,delivered,paid,cash in store,,0
+357,173,2026-11-08 05:57,store,8600,delivered,paid,cash in store,,0
+358,173,2026-11-13 19:07,store,720,delivered,paid,cash in store,,0
+359,174,2026-07-02 07:52,app,26625,delivered,paid,card,,0
+360,175,2026-11-22 06:47,store,10260,delivered,paid,cash in store,,0
+361,175,2026-08-31 10:09,store,720,delivered,paid,cash in store,,0
+362,175,2026-07-11 14:14,store,62775,delivered,paid,cash in store,,0
+363,176,2026-07-26 18:23,app,3280,delivered,paid,card,,0
+364,176,2026-11-28 00:37,website,14475,paid,paid,card,,0
+365,176,2026-07-05 22:25,store,20565,delivered,paid,cash in store,,0
+366,176,2026-11-03 06:14,website,46530,delivered,paid,card,,0
+367,177,2026-10-12 23:42,website,10260,delivered,paid,Kaspi QR,,0
+368,178,2026-10-12 04:13,store,24600,delivered,paid,cash in store,,0
+369,180,2026-08-05 14:53,store,31203,delivered,paid,cash in store,,0
+370,181,2026-10-31 05:39,store,5225,delivered,paid,cash in store,,0
+371,181,2026-07-11 10:34,store,20465,delivered,paid,cash in store,,0
+372,182,2026-09-12 17:53,store,36280,delivered,paid,cash in store,,0
+373,183,2026-06-07 03:23,store,24900,delivered,paid,cash in store,,0
+374,183,2026-07-29 18:21,store,1710,delivered,paid,cash in store,,0
+375,183,2026-07-10 05:50,store,38530,delivered,paid,cash in store,,0
+376,184,2026-07-31 06:22,app,73140,delivered,paid,card,,0
+377,184,2026-10-19 16:44,store,19080,delivered,paid,cash in store,,0
+378,186,2026-09-24 09:34,website,25230,delivered,paid,card,,0
+379,186,2026-10-03 01:15,website,44201,delivered,paid,card,,0
+380,186,2026-07-01 13:59,store,3964,delivered,paid,cash in store,,0
+381,186,2026-09-14 08:22,store,3280,delivered,paid,cash in store,,0
+382,187,2026-07-04 06:11,store,50635,delivered,paid,cash in store,,0
+383,187,2026-11-23 09:38,store,28860,delivered,paid,cash in store,,0
+384,187,2026-09-24 02:26,website,13965,delivered,paid,card,,0
+385,188,2026-11-27 04:29,store,20660,delivered,paid,cash in store,,0
+386,188,2026-07-31 06:31,store,30019,delivered,paid,cash in store,,0
+387,189,2026-08-16 03:12,app,13585,delivered,paid,card,,0
+388,189,2026-06-06 21:02,store,2660,delivered,paid,cash in store,,0
+389,190,2026-09-26 08:53,website,8945,delivered,paid,card,,0
+390,191,2026-07-29 15:58,store,36900,delivered,paid,cash in store,,0
+391,191,2026-07-01 21:05,store,19420,cancelled,unpaid,cash in store,,0
+392,192,2026-10-13 18:53,store,2067,delivered,paid,cash in store,,0
+393,192,2026-06-23 04:46,website,19227,delivered,paid,Kaspi QR,,0
+394,193,2026-06-22 02:47,store,3892,delivered,paid,cash in store,,0
+395,193,2026-11-20 06:56,website,105017,delivered,paid,card,,0
+396,193,2026-08-26 19:54,website,3280,delivered,paid,Kaspi QR,,0
+397,193,2026-11-26 08:31,website,34125,new,unpaid,card,,0
+398,193,2026-06-13 02:51,app,45410,delivered,paid,Kaspi QR,,0
+399,194,2026-06-22 07:13,app,28340,delivered,paid,card,,0
+400,194,2026-09-14 20:26,store,9285,delivered,paid,cash in store,,0
+401,195,2026-11-11 02:30,app,1440,delivered,paid,card,,0
+402,196,2026-06-04 01:12,store,11925,cancelled,refunded,cash in store,,0
+403,197,2026-11-04 11:57,store,42160,delivered,paid,cash in store,,0
+404,198,2026-08-28 05:37,website,18287,delivered,paid,card,,0
+405,198,2026-06-02 10:37,store,28020,delivered,paid,cash in store,,0
+406,198,2026-06-08 08:27,store,19180,delivered,paid,cash in store,,0
+407,198,2026-09-11 05:14,website,35370,delivered,paid,card,,0
+408,199,2026-06-16 03:53,app,14440,delivered,paid,Kaspi QR,,0
+409,199,2026-08-28 03:57,store,15209,delivered,paid,cash in store,,0
+410,199,2026-11-02 23:59,store,3425,delivered,paid,cash in store,,0
+411,200,2026-09-18 11:03,website,15646,delivered,paid,card,,0
+412,200,2026-07-27 15:40,website,2425,delivered,paid,Kaspi QR,,0
+413,200,2026-07-19 22:38,website,2375,delivered,paid,card,,0
+414,201,2026-11-24 17:31,website,114090,packing,paid,card,,0
+415,201,2026-07-06 02:37,store,10710,delivered,paid,cash in store,,0
+416,201,2026-11-10 15:33,website,5730,delivered,paid,card,,0
+417,202,2026-07-11 22:39,website,69240,delivered,paid,card,,0
+418,203,2026-07-29 12:28,store,11250,delivered,paid,cash in store,,0
+419,204,2026-09-12 00:02,store,12392,cancelled,refunded,cash in store,,0
+420,206,2026-11-11 22:26,store,720,delivered,paid,cash in store,,0
+421,206,2026-10-06 01:27,store,26147,delivered,paid,cash in store,,0
+422,207,2026-07-05 22:28,website,2465,delivered,paid,card,,0
+423,210,2026-07-13 14:33,store,11185,delivered,paid,cash in store,,0
+424,211,2026-07-13 02:28,app,56225,delivered,paid,card,,0
+425,211,2026-07-06 21:05,store,10600,delivered,paid,cash in store,,0
+426,212,2026-11-23 10:06,store,24840,delivered,paid,cash in store,,0
+427,213,2026-06-12 15:53,store,720,delivered,paid,cash in store,,0
+428,214,2026-08-16 05:48,store,9675,delivered,paid,cash in store,,0
+429,214,2026-09-28 05:17,store,16395,delivered,paid,cash in store,,0
+430,214,2026-08-26 13:57,store,14475,delivered,paid,cash in store,,0
+431,214,2026-10-08 01:17,app,104400,delivered,paid,card,,0
+432,214,2026-09-09 01:51,store,22652,delivered,paid,cash in store,,0
+433,215,2026-06-01 15:24,store,11400,delivered,paid,cash in store,,0
+434,215,2026-08-04 17:56,app,42600,delivered,paid,Kaspi QR,,0
+435,215,2026-08-06 00:48,store,25289,delivered,paid,cash in store,,0
+436,216,2026-08-14 14:19,store,20520,delivered,paid,cash in store,,0
+437,218,2026-06-28 04:10,website,1705,delivered,paid,card,,0
+438,218,2026-06-13 05:34,store,16185,delivered,paid,cash in store,,0
+439,219,2026-06-11 21:13,store,3920,delivered,paid,cash in store,,0
+440,219,2026-09-10 13:54,website,7050,delivered,paid,Kaspi QR,,0
+441,219,2026-06-08 03:51,app,13315,delivered,paid,card,,0
+442,219,2026-06-26 08:20,website,3800,delivered,paid,Kaspi QR,,0
+443,219,2026-09-27 16:31,store,13585,delivered,paid,cash in store,,0
+444,220,2026-07-13 19:56,website,9536,delivered,paid,card,,0
+445,220,2026-10-10 17:33,app,24130,delivered,paid,card,,0
+446,69,2026-12-05 03:17,app,18075,delivered,paid,card,,0
+447,6,2026-12-10 00:27,website,13965,delivered,paid,Kaspi QR,,0
+448,174,2026-12-06 04:52,app,57617,packing,paid,card,,0
+449,166,2026-12-09 13:48,website,9120,delivered,paid,card,,0
+450,45,2026-12-06 05:53,website,720,new,unpaid,card,,0
+451,180,2026-12-13 21:33,website,162800,shipped,paid,card,,0
+452,165,2026-12-06 03:17,website,43430,new,unpaid,Kaspi QR,,0
+453,10,2026-12-06 07:00,website,24900,paid,paid,card,,0
+454,219,2026-12-10 21:55,website,17570,new,unpaid,card,,0
+455,203,2026-12-09 22:52,website,44234,paid,paid,card,,0
+456,143,2026-12-12 20:28,website,1982,paid,paid,card,,0
+457,40,2026-12-06 04:32,website,25462,paid,paid,card,,0
+458,156,2026-12-11 20:37,website,8600,paid,paid,card,,0
+459,146,2026-12-07 10:09,app,116610,paid,paid,Kaspi QR,,0

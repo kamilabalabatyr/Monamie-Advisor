@@ -74,3 +74,31 @@ GROUP BY p.product_id
 HAVING p.stock_qty <= 5
 ORDER BY times_recommended DESC, p.stock_qty
 LIMIT 10;
+
+-- Q9: Which products need reordering now, from which supplier, and how long will delivery take? (supply chain)
+SELECT p.brand, p.title_ru, p.stock_qty, p.reorder_point, s.name AS supplier, s.lead_time_days, s.min_order_qty
+FROM Products p JOIN Suppliers s USING(supplier_id)
+WHERE p.stock_qty <= p.reorder_point
+ORDER BY p.stock_qty, s.lead_time_days DESC;
+
+-- Q10: How many online orders are at each step of the order process? (business process)
+SELECT status, COUNT(*) AS orders, SUM(total_kzt) AS value_kzt
+FROM Orders WHERE channel <> 'store'
+GROUP BY status
+ORDER BY CASE status WHEN 'new' THEN 1 WHEN 'paid' THEN 2 WHEN 'packing' THEN 3
+                     WHEN 'shipped' THEN 4 WHEN 'delivered' THEN 5 ELSE 6 END;
+
+-- Q11: Which customers have not ordered for 90+ days (the "at risk" group for the COMEBACK15 promo)? (CRM)
+SELECT c.name, c.city, COUNT(o.order_id) AS orders, SUM(o.total_kzt) AS spent_kzt, MAX(o.order_date) AS last_order
+FROM Customers c JOIN Orders o ON o.customer_id = c.customer_id AND o.status <> 'cancelled'
+GROUP BY c.customer_id
+HAVING MAX(o.order_date) < date('now', '-90 days') AND SUM(o.total_kzt) < 60000
+ORDER BY last_order;
+
+-- Q12: Which suppliers are slowest, and how much stock value do we hold from each? (ERP / supply chain)
+SELECT s.name, s.country, s.lead_time_days, COUNT(p.product_id) AS products,
+       SUM(p.stock_qty * p.cost_kzt) AS stock_value_kzt
+FROM Suppliers s JOIN Products p USING(supplier_id)
+GROUP BY s.supplier_id
+ORDER BY s.lead_time_days DESC
+LIMIT 10;

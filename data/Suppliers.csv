@@ -1,0 +1,44 @@
+supplier_id,name,brand,country,contact_email,phone,lead_time_days,min_order_qty
+1,Anua Distribution LLP,ANUA,Korea,orders@anua-supply.example.kz,+7 727 281 74 75,17,6
+2,Arencia Trade LLP,ARENCIA,Korea,orders@arencia-supply.example.kz,+7 727 353 89 81,15,20
+3,Avene Partners LLP,AVENE,France,orders@avene-supply.example.kz,+7 727 312 40 10,17,6
+4,AxisY Import LLP,AXIS-Y,Korea,orders@axisy-supply.example.kz,+7 727 225 67 11,18,20
+5,Beauty Assistant Group LLP,BEAUTY ASSISTANT,Russia / CIS,orders@beautyassistant-supply.example.kz,+7 727 280 36 60,6,12
+6,Bioderma Import LLP,BIODERMA,France,orders@bioderma-supply.example.kz,+7 727 296 75 91,17,12
+7,Biotherm Distribution LLP,BIOTHERM,USA / UK,orders@biotherm-supply.example.kz,+7 727 342 78 47,12,20
+8,Celranico Trade LLP,CELRANICO,Korea,orders@celranico-supply.example.kz,+7 727 365 83 49,12,12
+9,Chanel Import LLP,CHANEL,France,orders@chanel-supply.example.kz,+7 727 318 64 21,22,20
+10,Clinique Distribution LLP,CLINIQUE,USA / UK,orders@clinique-supply.example.kz,+7 727 308 74 86,13,20
+11,Collistar Partners LLP,COLLISTAR,Italy,orders@collistar-supply.example.kz,+7 727 266 63 82,17,6
+12,Dior Partners LLP,DIOR,France,orders@dior-supply.example.kz,+7 727 257 26 16,24,6
+13,DolceGabbana Group LLP,DOLCE&GABBANA,Italy,orders@dolcegabbana-supply.example.kz,+7 727 359 64 70,15,20
+14,DrAlthea Trade LLP,DR.ALTHEA,Korea,orders@dralthea-supply.example.kz,+7 727 231 90 99,15,20
+15,Este Lauder Group LLP,ESTÉE LAUDER,USA / UK,orders@estelauder-supply.example.kz,+7 727 339 42 81,13,12
+16,Eva Mosaic Partners LLP,EVA MOSAIC,Russia / CIS,orders@evamosaic-supply.example.kz,+7 727 365 74 99,7,20
+17,Garnier Supply LLP,GARNIER,Russia / CIS,orders@garnier-supply.example.kz,+7 727 251 47 44,4,6
+18,Gosh Trade LLP,GOSH,USA / UK,orders@gosh-supply.example.kz,+7 727 367 86 68,16,20
+19,Guerlain Import LLP,GUERLAIN,France,orders@guerlain-supply.example.kz,+7 727 251 43 98,23,20
+20,Holika Holika Partners LLP,HOLIKA HOLIKA,Korea,orders@holikaholika-supply.example.kz,+7 727 396 73 65,16,6
+21,Kora Import LLP,KORA,Russia / CIS,orders@kora-supply.example.kz,+7 727 281 68 22,7,12
+22,La Mer Supply LLP,LA MER,USA / UK,orders@lamer-supply.example.kz,+7 727 246 64 71,10,12
+23,La RochePosay Supply LLP,LA ROCHE-POSAY,France,orders@larocheposay-supply.example.kz,+7 727 294 22 34,22,10
+24,Medicube Supply LLP,MEDICUBE,Korea,orders@medicube-supply.example.kz,+7 727 203 21 10,15,6
+25,Mixit Partners LLP,MIXIT,Russia / CIS,orders@mixit-supply.example.kz,+7 727 250 41 25,8,6
+26,Naj Oleari Partners LLP,NAJ OLEARI,Italy,orders@najoleari-supply.example.kz,+7 727 268 95 91,16,10
+27,Needly Distribution LLP,NEEDLY,Korea,orders@needly-supply.example.kz,+7 727 280 95 84,16,20
+28,Ninelle Group LLP,NINELLE,Russia / CIS,orders@ninelle-supply.example.kz,+7 727 384 27 79,5,20
+29,Novosvit Partners LLP,NOVOSVIT,Russia / CIS,orders@novosvit-supply.example.kz,+7 727 233 86 98,8,12
+30,PalmerS Distribution LLP,PALMER'S,USA / UK,orders@palmers-supply.example.kz,+7 727 306 95 30,11,12
+31,Pax Moly Partners LLP,PAX MOLY,Korea,orders@paxmoly-supply.example.kz,+7 727 305 59 29,16,10
+32,Pupa Supply LLP,PUPA,Italy,orders@pupa-supply.example.kz,+7 727 203 23 59,14,6
+33,Purederm Import LLP,PUREDERM,Korea,orders@purederm-supply.example.kz,+7 727 365 55 13,12,20
+34,Sati Talana Import LLP,SATI TALANA,Russia / CIS,orders@satitalana-supply.example.kz,+7 727 374 48 67,6,6
+35,Shiseido Supply LLP,SHISEIDO,USA / UK,orders@shiseido-supply.example.kz,+7 727 319 83 89,16,10
+36,Skin Trade LLP,SKIN1004,Korea,orders@skin-supply.example.kz,+7 727 351 76 36,15,12
+37,Solomeya Supply LLP,SOLOMEYA,Russia / CIS,orders@solomeya-supply.example.kz,+7 727 353 39 96,4,20
+38,Uriage Distribution LLP,URIAGE,France,orders@uriage-supply.example.kz,+7 727 250 92 32,16,6
+39,Vichy Supply LLP,VICHY,France,orders@vichy-supply.example.kz,+7 727 393 92 34,23,6
+40,Vt Cosmetics Trade LLP,VT COSMETICS,Korea,orders@vtcosmetics-supply.example.kz,+7 727 365 77 37,18,10
+41,Weleda Trade LLP,WELEDA,Russia / CIS,orders@weleda-supply.example.kz,+7 727 369 33 59,6,20
+42,Yeppda Partners LLP,YEPPDA,Korea,orders@yeppda-supply.example.kz,+7 727 306 20 59,14,10
+43,Propeller Import LLP,ПРОПЕЛЛЕР,Russia / CIS,orders@propeller-supply.example.kz,+7 727 244 43 69,7,20
