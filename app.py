@@ -409,7 +409,9 @@ def chat_page(cid, cust, profile, orders):
                         st.session_state.ai_error = None
                         st.session_state.ai_used = "Gemini"
                     except Exception as e:
-                        answer, ids, nexts = rule_based_answer(candidates, ctx, lang)
+                        last_ids = next((m.get("products") for m in reversed(st.session_state.messages[:-1])
+                                         if m["role"] == "assistant" and m.get("products")), [])
+                        answer, ids, nexts = rule_based_answer(candidates, ctx, lang, text, last_ids)
                         st.session_state.ai_used = "rule-based"
                         if api_key:
                             st.session_state.ai_error = f"{type(e).__name__}: {str(e)[:300]}"

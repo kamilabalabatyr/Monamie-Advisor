@@ -214,17 +214,111 @@ def ask_gemini(api_key, model, history, text, candidates, ctx, profile, orders, 
     return answer, ids[:3], nexts
 
 
-def rule_based_answer(candidates, ctx, lang):
-    """Fallback when no API key: template answer from the retrieved products."""
-    if not ctx["skin"] and not ctx["concerns"] and not ctx["categories"]:
-        return tr("rb_ask", lang), [], tr("suggest", lang)
-    top = candidates.head(3)
-    lines = [tr("rb_intro", lang, n=len(top))]
-    for r in top.itertuples():
-        skins = ", ".join(skin_label(s, lang) for s in r.skin_types.split(","))
-        lines.append(f"• **{display_name(r._asdict(), lang)}** — {kzt(r.price_kzt)}. "
-                     f"{tr('rb_for', lang)}: {skins}. {r.key_ingredients}.")
+# ------------------------------------------------------------------ follow-up questions without a key
+FOLLOW_WORDS = {
+    "apply": ["apply", "how to use", "how do i use", "how should i use", "наносить", "нанести", "наношу",
+              "использовать", "применять", "пользоваться", "жағу", "жағамын", "қолдану", "қолданамын"],
+    "cheaper": ["cheaper", "less expensive", "дешевле", "подешевле", "бюджетн", "арзан"],
+    "pair": ["pair", "goes with", "combine", "в пару", "сочета", "вместе с", "жұб", "бірге"],
+}
+NEXT_STEP = {"cleanser": ["serum", "moisturiser"], "serum": ["moisturiser", "sunscreen"],
+             "moisturiser": ["serum", "sunscreen"], "sunscreen": ["cleanser", "moisturiser"],
+             "mask": ["serum", "moisturiser"], "eye": ["serum", "moisturiser"], "lips": ["moisturiser", "sunscreen"]}
+HOW_TO = {
+    "cleanser": {"en": "morning and evening on damp skin, massage for 30–60 seconds, rinse with warm water.",
+                 "ru": "утром и вечером на влажную кожу, помассируйте 30–60 секунд и смойте тёплой водой.",
+                 "kz": "таңертең және кешке дымқыл теріге жағып, 30–60 секунд уқалап, жылы сумен шайыңыз."},
+    "serum": {"en": "after cleansing, 2–3 drops on dry skin, pat in gently; then your cream.",
+              "ru": "после очищения 2–3 капли на сухую кожу, распределите похлопывающими движениями, затем крем.",
+              "kz": "тазартқаннан кейін құрғақ теріге 2–3 тамшы, ақырын қағып сіңіріңіз, содан соң крем."},
+    "moisturiser": {"en": "a pea-sized amount after serum, morning and evening, along the massage lines.",
+                    "ru": "небольшое количество (с горошину) после сыворотки, утром и вечером, по массажным линиям.",
+                    "kz": "сарысудан кейін бұршақтай мөлшерде, таңертең және кешке, массаж сызықтары бойымен."},
+    "sunscreen": {"en": "the last morning step, 15 minutes before going out; reapply every 2–3 hours outdoors.",
+                  "ru": "последним шагом утром, за 15 минут до выхода; на улице обновляйте каждые 2–3 часа.",
+                  "kz": "таңғы соңғы қадам, сыртқа шығудан 15 минут бұрын; далада әр 2–3 сағат сайын жаңартыңыз."},
+    "mask": {"en": "1–2 times a week on clean skin for 10–15 minutes, then rinse or pat in the rest.",
+             "ru": "1–2 раза в неделю на чистую кожу на 10–15 минут, затем смойте или вбейте остатки.",
+             "kz": "аптасына 1–2 рет таза теріге 10–15 минутқа, содан соң шайыңыз немесе қалғанын сіңіріңіз."},
+    "eye": {"en": "a tiny amount with the ring finger, tap along the bone around the eye, morning and evening.",
+            "ru": "совсем немного безымянным пальцем, вбивайте по косточке вокруг глаза, утром и вечером.",
+            "kz": "аз ғана мөлшерді аты жоқ саусақпен көз айналасындағы сүйек бойымен қағып жағыңыз, таңертең және кешке."},
+    "lips": {"en": "as often as needed during the day and a thicker layer before sleep.",
+             "ru": "в течение дня по необходимости и более плотным слоем перед сном.",
+             "kz": "күні бойы қажетінше және ұйықтар алдында қалыңырақ қабатпен."},
+}
+FOLLOW_TEXT = {
+    "apply": {"en": "How to use them:", "ru": "Как пользоваться:", "kz": "Қалай қолдану керек:"},
+    "cheaper": {"en": "More affordable options:", "ru": "Варианты подешевле:", "kz": "Арзанырақ нұсқалар:"},
+    "pair": {"en": "These go well with your picks:", "ru": "Хорошо дополнят ваш выбор:",
+             "kz": "Таңдауыңызды жақсы толықтырады:"},
+    "none": {"en": "These are already the most affordable options for your skin.",
+             "ru": "Это уже самые доступные варианты для вашей кожи.",
+             "kz": "Бұл сіздің теріңізге ең қолжетімді нұсқалар."},
+}
+
+
+def _product_line(r, lang):
+    skins = ", ".join(skin_label(s, lang) for s in str(r["skin_types"]).split(","))
+    line = f"• **{display_name(r, lang)}** — {kzt(r['price_kzt'])}. {tr('rb_for', lang)}: {skins}."
+    if r["key_ingredients"] and r["key_ingredients"] != "see product page":
+        line += f" {r['key_ingredients']}."
+    return line
+
+
+def _rank(df, skin):
+    df = df.copy()
+    df["fit"] = df["skin_types"].apply(lambda s: 2 if skin and skin in s else (1 if s == "all" else 0))
+    return df.sort_values(["fit", "price_kzt"], ascending=[False, True])
+
+
+def follow_up_answer(text, last_ids, ctx, lang):
+    """Answers the follow-up chips (apply / cheaper / pair) about the products Ami just showed."""
+    intent = next((k for k in ("apply", "cheaper", "pair") if any(w in text.lower() for w in FOLLOW_WORDS[k])), None)
+    if not intent or not last_ids:
+        return None
+    marks = ",".join("?" * len(last_ids))
+    last = q(f"SELECT * FROM Products WHERE product_id IN ({marks})", tuple(int(i) for i in last_ids))
+    if last.empty:
+        return None
+    skin = ctx.get("skin")
+    last_skins = [x for v in last["skin_types"] for x in str(v).split(",") if x != "all"]
+    if last_skins and not any(skin and skin in str(v) for v in last["skin_types"]):
+        skin = max(set(last_skins), key=last_skins.count)  # keep the skin type the customer just asked about
+    lines = [FOLLOW_TEXT[intent][lang]]
+    if intent == "apply":
+        for cat, grp in last.groupby("category", sort=False):
+            names = ", ".join(display_name(r, lang) for r in grp.to_dict("records"))
+            lines.append(f"• **{names}** — {HOW_TO[cat][lang]}")
+        lines.append(tr("rb_outro", lang))
+        return "\n\n".join(lines), [], tr("follow", lang)
+    stock = q(f"SELECT * FROM Products WHERE stock_qty > 0 AND product_id NOT IN ({marks})",
+              tuple(int(i) for i in last_ids))
+    if intent == "cheaper":
+        cat = last.iloc[0]["category"]
+        pool = stock[(stock.category == cat) & (stock.price_kzt < last[last.category == cat].price_kzt.max())]
+        pool = _rank(pool, skin)
+        pool = pool[pool.fit > 0] if (pool.fit > 0).any() else pool
+        top = pool.head(3)
+        if top.empty:
+            return FOLLOW_TEXT["none"][lang], [], tr("follow", lang)
+    else:
+        cats = NEXT_STEP.get(last.iloc[0]["category"], ["moisturiser"])
+        top = _rank(stock[stock.category.isin(cats)], skin).groupby("category").head(1).head(2)
+    lines += [_product_line(r, lang) for r in top.to_dict("records")]
     lines.append(tr("rb_outro", lang))
     return "\n\n".join(lines), list(top["product_id"].astype(int)), tr("follow", lang)
 
 
+def rule_based_answer(candidates, ctx, lang, text="", last_ids=()):
+    """Fallback when no API key: template answer from the retrieved products."""
+    follow = follow_up_answer(text, last_ids, ctx, lang) if text else None
+    if follow:
+        return follow
+    if not ctx["skin"] and not ctx["concerns"] and not ctx["categories"]:
+        return tr("rb_ask", lang), [], tr("suggest", lang)
+    top = candidates.head(3)
+    lines = [tr("rb_intro", lang, n=len(top))]
+    lines += [_product_line(r, lang) for r in top.to_dict("records")]
+    lines.append(tr("rb_outro", lang))
+    return "\n\n".join(lines), list(top["product_id"].astype(int)), tr("follow", lang)
