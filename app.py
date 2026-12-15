@@ -19,7 +19,7 @@ import pandas as pd
 import streamlit as st
 
 import core
-from ai import (CATEGORY_WORDS, ask_gemini, available_models, display_name, needs_human, retrieve,
+from ai import (CATEGORY_WORDS, ask_gemini, available_models, display_name, needs_human, out_of_scope, retrieve,
                 rule_based_answer)
 from core import kzt, now, q, run
 from i18n import LANGS, concern_label, skin_label, tr
@@ -394,6 +394,9 @@ def chat_page(cid, cust, profile, orders):
                 st.session_state.handed_off = True
                 st.session_state.messages.append({"role": "assistant", "handoff": True, "content": "",
                                                   "products": [], "time": clock()})
+            elif out_of_scope(text):  # make-up, perfume, hair: not in the catalogue, so Ami says so honestly
+                st.session_state.messages.append({"role": "assistant", "content": tr("out_of_scope", lang),
+                                                  "products": [], "next": tr("suggest", lang), "time": clock()})
             else:
                 candidates, ctx = retrieve(text, profile)
                 with st.chat_message("assistant", avatar=AVATAR):
