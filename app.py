@@ -19,7 +19,7 @@ import pandas as pd
 import streamlit as st
 
 import core
-from ai import (CATEGORY_WORDS, ask_gemini, available_models, display_name, needs_human, retrieve,
+from ai import (CATEGORY_WORDS, ask_gemini, available_models, display_name, needs_human, out_of_scope, retrieve,
                 rule_based_answer)
 from core import kzt, now, q, run
 from i18n import LANGS, concern_label, skin_label, tr
@@ -394,8 +394,18 @@ def chat_page(cid, cust, profile, orders):
                 st.session_state.handed_off = True
                 st.session_state.messages.append({"role": "assistant", "handoff": True, "content": "",
                                                   "products": [], "time": clock()})
+            elif out_of_scope(text):  # make-up, perfume, hair: not in the catalogue, so Ami says so honestly
+                st.session_state.messages.append({"role": "assistant", "content": tr("out_of_scope", lang),
+                                                  "products": [], "next": tr("suggest", lang), "time": clock()})
             else:
                 candidates, ctx = retrieve(text, profile)
+                last_ids = next((m.get("products") for m in reversed(st.session_state.messages[:-1])
+                                 if m["role"] == "assistant" and m.get("products")), [])
+                missing = [i for i in last_ids if i not in set(candidates["product_id"].astype(int))]
+                if missing:  # keep the products already shown, so follow-up questions can be about them
+                    extra = q(f"SELECT * FROM Products WHERE product_id IN ({','.join('?' * len(missing))})",
+                              tuple(int(i) for i in missing))
+                    candidates = pd.concat([candidates, extra], ignore_index=True)
                 with st.chat_message("assistant", avatar=AVATAR):
                     box = st.empty()
                     box.markdown(f'<span class="ma-typing"><i></i><i></i><i></i></span>'
@@ -409,8 +419,6 @@ def chat_page(cid, cust, profile, orders):
                         st.session_state.ai_error = None
                         st.session_state.ai_used = "Gemini"
                     except Exception as e:
-                        last_ids = next((m.get("products") for m in reversed(st.session_state.messages[:-1])
-                                         if m["role"] == "assistant" and m.get("products")), [])
                         answer, ids, nexts = rule_based_answer(candidates, ctx, lang, text, last_ids)
                         st.session_state.ai_used = "rule-based"
                         if api_key:

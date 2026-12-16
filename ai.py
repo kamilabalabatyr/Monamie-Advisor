@@ -38,6 +38,15 @@ SKIN_WORDS = {  # skin type written in the message itself
     "normal": ["нормальн", "normal skin", "қалыпты"],
 }
 SPECIFIC_CATEGORIES = ["eye", "lips", "sunscreen", "mask", "serum", "cleanser"]  # beat the generic "cream"
+# Products that are NOT in the catalogue (it has only skincare): Ami says so instead of guessing
+OUT_OF_SCOPE_WORDS = ["консилер", "тональн", "тоналк", "пудр", "румян", "тушь", "тени для", "подводк",
+                      "карандаш для", "хайлайтер", "бронзер", "помад", "блеск для губ", "лак для ногт",
+                      "парфюм", "духи", "туалетная вода", "шампун", "для волос",
+                      "concealer", "foundation", "mascara", "eyeshadow", "eye shadow", "eyeliner", "blush",
+                      "bronzer", "highlighter", "lipstick", "lip gloss", "nail polish", "perfume", "eau de",
+                      "shampoo", "hair",
+                      "тональды", "далап", "далаб", "иіссу", "сусабын", "шашқа"]
+IN_SCOPE_EXCEPTIONS = ["снят", "демакияж", "remov", "гигиен"]  # make-up remover, lip balm: we have these
 HUMAN_WORDS = ["оператор", "человек", "живой", "консультант-человек", "operator", "human", "real person", "адам"]
 
 
@@ -64,6 +73,14 @@ def needs_human(text):
     if any(w in t for w in MEDICAL_WORDS):
         return "medical condition mentioned"
     return None
+
+
+def out_of_scope(text):
+    """True when the customer asks for make-up, perfume or hair products, which the catalogue does not have."""
+    t = text.lower()
+    if any(w in t for w in IN_SCOPE_EXCEPTIONS):
+        return False
+    return any(w in t for w in OUT_OF_SCOPE_WORDS)
 
 
 def retrieve(text, profile, k=8):
