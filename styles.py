@@ -75,7 +75,14 @@ h1, h2, h3, .ma-serif {font-family: 'Cormorant Garamond', Georgia, serif !import
           background-repeat: no-repeat; background-position: center;}
 .pc-badge {position: absolute; top: 8px; left: 8px; background: #1C1720; color: #fff; font-size: .7rem; font-weight: 700;
           border-radius: 999px; padding: 3px 9px;}
-.pc-heart {position: absolute; top: 6px; right: 10px; color: #B58AC0; font-size: 1.15rem;}
+[class*="st-key-pc_"] {position: relative;}
+[class*="st-key-favwrap_"] {position: absolute; top: 14px; right: 16px; z-index: 3; width: auto !important;}
+[class*="st-key-favwrap_dlg"] {position: static;}
+[class*="st-key-fav_"] button {color: #C2185B; min-height: 0; padding: 0 4px;}
+[class*="st-key-fav_"] button p {font-size: 1.45rem; line-height: 1;}
+[class*="st-key-det_"] button {color: #6B5B73; font-size: .8rem; min-height: 0; padding: 0;}
+.pd-img {height: 320px;}
+.pd-title {font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.7rem; line-height: 1.15; color: #22182A;}
 .pc-brand {font-size: .68rem; letter-spacing: 1.6px; text-transform: uppercase; color: #8A7C90; font-weight: 700; margin-top: 8px;}
 .pc-title {font-weight: 600; color: #22182A; font-size: .9rem; line-height: 1.3; min-height: 2.35rem;
           display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;}

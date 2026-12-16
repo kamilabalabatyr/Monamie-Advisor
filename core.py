@@ -33,6 +33,8 @@ def conn():
     c = sqlite3.connect(DB_PATH, check_same_thread=False)
     c.row_factory = sqlite3.Row
     c.execute("PRAGMA foreign_keys = ON")
+    c.execute("""CREATE TABLE IF NOT EXISTS Favorites (customer_id INTEGER REFERENCES Customers(customer_id),
+                 product_id INTEGER REFERENCES Products(product_id), added_at TEXT, PRIMARY KEY (customer_id, product_id))""")
     return c
 
 
@@ -145,6 +147,20 @@ def promo_for(customer_id):
     seg = segment_of(customer_id)
     df = q("SELECT * FROM Promotions WHERE active = 1 AND segment = ? ORDER BY discount_pct DESC", (seg,))
     return df.iloc[0].to_dict() if len(df) else None
+
+
+def favorites(customer_id):
+    """Product ids the customer saved with the heart."""
+    return set(q("SELECT product_id FROM Favorites WHERE customer_id = ?", (customer_id,)).product_id.astype(int))
+
+
+def toggle_favorite(customer_id, product_id):
+    """Adds or removes a favourite; returns True when the product is now saved."""
+    if product_id in favorites(customer_id):
+        run("DELETE FROM Favorites WHERE customer_id = ? AND product_id = ?", (customer_id, product_id))
+        return False
+    run("INSERT INTO Favorites (customer_id, product_id, added_at) VALUES (?,?,?)", (customer_id, product_id, now()))
+    return True
 
 
 def check_code(code, customer_id):

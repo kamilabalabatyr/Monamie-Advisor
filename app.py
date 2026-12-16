@@ -234,26 +234,77 @@ def add_to_cart(p, from_chat=False):
             (st.session_state.session_id, int(p["product_id"])))
 
 
-def product_card(p, key, from_chat=False):
-    pid = int(p["product_id"])
-    in_cart = next((it["qty"] for it in st.session_state.cart if it["product_id"] == pid), 0)
-    stock_n = int(p["stock_qty"])
+def card_texts(p):
     title = p["title_ru"] if lang in ("ru", "kz") else p["name"][len(p["brand"]) + 1:]
     sub = p["name"][len(p["brand"]) + 1:] if lang in ("ru", "kz") else ""
     old = int(p["old_price_kzt"]) if pd.notna(p["old_price_kzt"]) and p["old_price_kzt"] else None
-    badge = f'<span class="pc-badge">−{round(100 * (1 - int(p["price_kzt"]) / old))}%</span>' if old else ""
+    stock_n = int(p["stock_qty"])
     stock = (tr("out_stock", lang) if stock_n <= 0 else tr("left", lang, n=stock_n) if stock_n <= 5
              else tr("in_stock", lang))
+    return title, sub, old, stock_n, stock
+
+
+def heart(pid, key):
+    """The favourite button on a card or in the product window."""
+    cid = (st.session_state.user or {}).get("customer_id")
+    if not cid:
+        return
+    fav = pid in core.favorites(cid)
+    with st.container(key=f"favwrap_{key}_{pid}"):
+        if st.button("♥" if fav else "♡", key=f"fav_{key}_{pid}", type="tertiary",
+                     help=tr("fav_remove" if fav else "fav_add", lang)):
+            core.toggle_favorite(cid, pid)
+            st.rerun(scope="fragment" if key == "dlg" else "app")  # inside the product window: keep it open
+
+
+def product_window(p, from_chat):
+    title, sub, old, stock_n, stock = card_texts(p)
+    pid = int(p["product_id"])
+
+    def body():
+        img = photo_url(pid, p["image_url"]) if p["image_url"] else ""
+        a, b = st.columns([1, 1.3], gap="large")
+        a.markdown(f'<div class="pc-img pd-img" style="background-image:{f"url({chr(39)}{img}{chr(39)}), " if img else ""}'
+                   f'linear-gradient(150deg,#F4ECF8,#FFF3EC)"></div>', unsafe_allow_html=True)
+        with b:
+            st.markdown(f'<div class="pc-brand">{html.escape(p["brand"])}</div>'
+                        f'<div class="pd-title">{html.escape(title)}</div>'
+                        f'<div class="pc-sub">{html.escape(sub)}</div>'
+                        f'<div class="pc-price">{kzt(p["price_kzt"])}{f"<s>{kzt(old)}</s>" if old else ""}</div>'
+                        f'<div class="pc-stock{" low" if stock_n <= 5 else ""}">{stock}</div>', unsafe_allow_html=True)
+            skins = ", ".join(skin_label(s, lang) for s in str(p["skin_types"]).split(","))
+            concerns = ", ".join(concern_label(s, lang) for s in str(p["concerns"]).split(",") if s)
+            st.markdown(f"**{tr('d_skin', lang)}:** {skins}  \n**{tr('d_concerns', lang)}:** {concerns or '—'}  \n"
+                        f"**{tr('d_ingredients', lang)}:** {p['key_ingredients']}")
+            in_cart = next((it["qty"] for it in st.session_state.cart if it["product_id"] == pid), 0)
+            c1, c2 = st.columns([3, 1], vertical_alignment="center")
+            if c1.button(f"{tr('in_cart', lang)} · {in_cart}" if in_cart else tr("add_cart", lang), key=f"dadd_{pid}",
+                         type="secondary" if in_cart else "primary", width="stretch", disabled=stock_n <= in_cart):
+                add_to_cart(p, from_chat)
+                st.rerun()
+            with c2:
+                heart(pid, "dlg")
+    st.dialog(f"{p['brand']}", width="large")(body)()
+
+
+def product_card(p, key, from_chat=False):
+    pid = int(p["product_id"])
+    in_cart = next((it["qty"] for it in st.session_state.cart if it["product_id"] == pid), 0)
+    title, sub, old, stock_n, stock = card_texts(p)
+    badge = f'<span class="pc-badge">−{round(100 * (1 - int(p["price_kzt"]) / old))}%</span>' if old else ""
     img = f"url('{photo_url(pid, p['image_url'])}'), " if p["image_url"] else ""
     with st.container(key=f"pc_{key}_{pid}"):
+        heart(pid, key)
         st.markdown(
             f'<div class="pc-img" style="background-image:{img}linear-gradient(150deg,#F4ECF8,#FFF3EC)">'
-            f'{badge}<span class="pc-heart">♡</span></div>'
+            f'{badge}</div>'
             f'<div class="pc-brand">{html.escape(p["brand"])}</div>'
             f'<div class="pc-title">{html.escape(title)}</div>'
             f'<div class="pc-sub">{html.escape(sub)}</div>'
             f'<div class="pc-price">{kzt(p["price_kzt"])}{f"<s>{kzt(old)}</s>" if old else ""}</div>'
             f'<div class="pc-stock{" low" if stock_n <= 5 else ""}">{stock}</div>', unsafe_allow_html=True)
+        if st.button(tr("details", lang), key=f"det_{key}_{pid}", type="tertiary", icon=":material/info:"):
+            product_window(p, from_chat)
         bought = pid in st.session_state.bought and not in_cart
         label = (tr("bought", lang) if bought else f"{tr('in_cart', lang)} · {in_cart}" if in_cart
                  else tr("out_stock", lang) if stock_n <= 0 else tr("add_cart", lang))
@@ -281,15 +332,19 @@ def shop_page(cid):
     sort = c2.selectbox(tr("sort", lang), ["pop", "low", "high", "disc"], format_func=lambda s: tr("sort_" + s, lang),
                         label_visibility="collapsed")
     cats = list(CATEGORY_WORDS)
-    cat = st.pills("cat", ["all"] + cats, default="all", key="shop_cat", label_visibility="collapsed",
-                   format_func=lambda c: tr("all", lang) if c == "all" else {
+    cat = st.pills("cat", ["all"] + cats + ["fav"], default="all", key="shop_cat", label_visibility="collapsed",
+                   format_func=lambda c: tr("all", lang) if c == "all" else tr("fav_pill", lang) if c == "fav" else {
                        "moisturiser": "Moisturisers", "serum": "Serums", "cleanser": "Cleansers", "sunscreen": "SPF",
                        "mask": "Masks", "eye": "Eye care", "lips": "Lips"}[c] if lang == "en" else {
                        "moisturiser": "Кремы", "serum": "Сыворотки", "cleanser": "Очищение", "sunscreen": "SPF",
                        "mask": "Маски", "eye": "Для глаз", "lips": "Для губ"}[c])
     df = q("""SELECT p.*, COALESCE((SELECT SUM(quantity) FROM OrderItems oi WHERE oi.product_id = p.product_id), 0)
               AS sold FROM Products p""")
-    if cat and cat != "all":
+    if cat == "fav":
+        df = df[df.product_id.isin(core.favorites(cid))]
+        if df.empty:
+            st.info(tr("fav_empty", lang))
+    elif cat and cat != "all":
         df = df[df.category == cat]
     if text:
         t = text.lower()
