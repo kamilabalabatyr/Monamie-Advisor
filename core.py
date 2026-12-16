@@ -110,8 +110,23 @@ def promo_for(customer_id):
     return df.iloc[0].to_dict() if len(df) else None
 
 
+def check_code(code, customer_id):
+    """A promo code typed in the bag. Valid when it exists, is active and is for the customer's group or for all
+    customers. Returns (promo dict, None) or (None, reason): not_found, inactive or group."""
+    code = (code or "").strip().upper()
+    df = q("SELECT * FROM Promotions WHERE UPPER(code) = ?", (code,))
+    if df.empty:
+        return None, "not_found"
+    p = df.iloc[0].to_dict()
+    if not p["active"]:
+        return None, "inactive"
+    if p["segment"] not in ("All", segment_of(customer_id)):
+        return None, "group"
+    return p, None
+
+
 # ------------------------------------------------------------------ e-commerce: orders and payment
-def place_order(customer_id, cart, channel, payment_method, card_number=None, session_id=None):
+def place_order(customer_id, cart, channel, payment_method, card_number=None, session_id=None, promo_code=None):
     """Creates an order from the cart in one transaction: checks stock, applies the segment promo,
     takes a TEST payment, lowers stock and writes the status history. Returns (order_id, message)."""
     if not cart:
@@ -119,7 +134,8 @@ def place_order(customer_id, cart, channel, payment_method, card_number=None, se
     digits = "".join(ch for ch in (card_number or "") if ch.isdigit())
     if payment_method == "card" and digits != TEST_CARD:
         return None, "Test mode: use the test card 4242 4242 4242 4242. Real cards are never accepted."
-    promo = promo_for(customer_id)
+    promo = check_code(promo_code, customer_id)[0] if promo_code else None
+    promo = promo or promo_for(customer_id)  # a typed code replaces the automatic group promotion
     with conn() as c:
         for it in cart:
             stock = c.execute("SELECT stock_qty FROM Products WHERE product_id = ?", (it["product_id"],)).fetchone()[0]

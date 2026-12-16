@@ -461,6 +461,11 @@ def bag_page(cid, cust):
         return
     st.session_state.last_order = None
     promo = promo_banner(cid)
+    typed = st.session_state.get("promo_code")
+    if typed:
+        p, _ = core.check_code(typed, cid)
+        if p: promo = p
+        else: st.session_state.promo_code = None
     left, right = st.columns([1.6, 1], gap="large")
     with left:
         stock = q(f"SELECT product_id, stock_qty FROM Products WHERE product_id IN ({','.join('?' * len(cart))})",
@@ -486,6 +491,18 @@ def bag_page(cid, cust):
                     + f'<div class="ma-item"><span><b>{tr("total", lang)}</b></span><b>{kzt(subtotal - discount)}</b></div>'
                     + f'<p class="ma-muted" style="margin-top:8px">{tr("delivery_to", lang, city=cust["city"])}</p>',
                     unsafe_allow_html=True)
+        with st.form("promo_form", border=False):
+            p1, p2 = st.columns([2, 1], vertical_alignment="bottom")
+            code_in = p1.text_input(tr("promo_label", lang), placeholder="GLOW20", max_chars=16)
+            if p2.form_submit_button(tr("promo_apply", lang), width="stretch"):
+                p, err = core.check_code(code_in, cid)
+                if p:
+                    st.session_state.promo_code = p["code"]; st.rerun()
+                else:
+                    st.error(tr("promo_" + err, lang), icon=":material/error:")
+        if st.session_state.get("promo_code"):
+            st.success(tr("promo_ok", lang, code=st.session_state.promo_code, pct=int(promo["discount_pct"])),
+                       icon=":material/sell:")
         st.warning(tr("test_mode", lang), icon=":material/science:")
         method = st.radio(tr("payment", lang), ["card", "kaspi"], horizontal=True,
                           format_func=lambda m: tr("pay_" + m, lang))
@@ -497,8 +514,10 @@ def bag_page(cid, cust):
             e2.text_input("CVC", value="123", type="password", max_chars=3)
         if st.button(tr("pay_btn", lang, total=kzt(subtotal - discount)), type="primary", width="stretch",
                      icon=":material/lock:"):
-            oid, msg = core.place_order(cid, cart, "website", method, card, st.session_state.session_id)
+            oid, msg = core.place_order(cid, cart, "website", method, card, st.session_state.session_id,
+                                        st.session_state.get("promo_code"))
             if oid:
+                st.session_state.promo_code = None
                 st.session_state.bought += [i["product_id"] for i in cart]
                 st.session_state.cart = []
                 st.session_state.last_order = oid
@@ -670,7 +689,8 @@ def crm_page():
         col.metric(s, int(seg_counts.get(s, 0)), help=rule, border=True)
     promos = q("SELECT * FROM Promotions ORDER BY promo_id")
     st.markdown("##### Automatic promotions")
-    st.caption("An active promotion is shown to every customer of its group in the shop and applied in the bag automatically.")
+    st.caption("An active group promotion is shown to every customer of its group and applied in the bag automatically. "
+               "Any active code can also be typed in the bag by a customer of its group; \"All customers\" codes work for everyone.")
     for r in promos.itertuples():
         a, b, c = st.columns([3.5, 1, 1], vertical_alignment="center")
         a.markdown(f"**{r.code}** · −{r.discount_pct}% for **{r.segment}** ({int(seg_counts.get(r.segment, 0))} customers)  \n"
@@ -687,7 +707,8 @@ def crm_page():
     if role == "manager":
         with st.expander("Create a promotion for a group", icon=":material/add:"):
             with st.form("new_promo"):
-                seg = st.selectbox("Customer group", [s for s, _ in core.SEGMENT_RULES[:4]])
+                seg = st.selectbox("Customer group", ["All"] + [s for s, _ in core.SEGMENT_RULES[:4]],
+                                   format_func=lambda s: "All customers (code typed in the bag)" if s == "All" else s)
                 code = st.text_input("Code", value="GLOW20").upper().strip()
                 pct = st.slider("Discount, %", 5, 30, 10, 5)
                 msg = st.text_input("Message to customers", value="A special offer for you: 10% off skincare.")
