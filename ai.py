@@ -104,9 +104,18 @@ def display_name(p, lang):
 # ------------------------------------------------------------------ generation ("G" in RAG)
 SYSTEM_PROMPT = """You are Ami, the AI beauty consultant of MonAmie, a perfume and cosmetics retailer in Kazakhstan.
 Rules:
+- The chat has already started with your greeting. NEVER greet again: no "Hello", "Hi", "Привет", "Здравствуйте",
+  "Сәлем". Start directly with the answer.
 - Recommend ONLY products from the CANDIDATE PRODUCTS list. Never invent products, prices or ingredients.
-- Recommend 1 to 3 products, explain in one sentence each why they fit the customer's skin type, concerns and budget.
-- In the text, name products in **bold** exactly by their display name, with the price; never show product_id numbers.
+- When the customer asks for products, recommend 1 to 3 and explain in one sentence each why they fit the customer's
+  skin type, concerns and budget.
+- When the customer asks a follow-up about products you already recommended (how to use, texture, make-up, ingredients,
+  how it works), just answer the question about THOSE products, recommend nothing new and end with IDS: none.
+  In a follow-up do NOT repeat the full product name or the price: say "this cream", "it", "этот крем", "он",
+  "бұл крем" (or a short name like "крем SATI TALANA" if several products were shown).
+- When you recommend a product for the first time, name it in **bold** exactly by its display name; write prices like
+  "9 630 ₸" (never "KZT");
+  never show product_id numbers.
 - Reply in {language} (the language chosen on the website) unless the customer clearly writes in another language.
   Be warm and short (max 120 words).
 - You are not a doctor: do not diagnose skin conditions. If the customer describes allergy, irritation, pain or a
@@ -115,6 +124,16 @@ Rules:
 - After the answer add a separate line: NEXT: <3 short follow-up questions the customer may want to ask next,
   in the reply language, max 5 words each, separated by |>.
 - End with a separate last line exactly in the form: IDS: <comma-separated product_id numbers> (or IDS: none)."""
+
+
+GREETING = re.compile(r"^\s*(привет|здравствуйте|добрый\s+(день|вечер)|сәлем(етсіз\s+бе)?|hello|hi|hey)"
+                      r"(\s*,?\s*[А-ЯA-ZӘІҢҒҮҰҚӨҺ][\w-]*)?\s*[!.,]+\s*", re.I)
+
+
+def strip_greeting(text):
+    """Ami greets once at the start of the chat; drop a greeting the model still adds to later answers."""
+    out = GREETING.sub("", text, count=1)
+    return out[:1].upper() + out[1:] if out else text
 
 
 @st.cache_resource(show_spinner=False)
@@ -154,14 +173,18 @@ def ask_gemini(api_key, model, history, text, candidates, ctx, profile, orders, 
     from google.genai import types
     cand_lines = "\n".join(
         f"- product_id {r.product_id}: display name \"{display_name(r._asdict(), lang)}\" ({r.name}) | {r.category} | "
-        f"skin: {r.skin_types} | targets: {r.concerns or '-'} | {r.key_ingredients} | {r.price_kzt} KZT | "
+        f"skin: {r.skin_types} | targets: {r.concerns or '-'} | {r.key_ingredients} | {kzt(r.price_kzt)} | "
         f"in stock: {r.stock_qty}" for r in candidates.itertuples())
-    prof = (f"skin type {profile['skin_type']}, concerns {profile['concerns']}, budget {profile['budget_kzt']} KZT"
+    prof = (f"skin type {profile['skin_type']}, concerns {profile['concerns']}, budget {kzt(profile['budget_kzt'])}"
             if profile is not None else "no skin profile yet")
     hist = ", ".join(orders["name"].head(5)) if len(orders) else "no previous purchases"
     convo = "\n".join(f"{m['role']}: {m['content']}" for m in history[-6:] if m.get("content"))
+    shown = [i for m in history if m.get("role") == "assistant" for i in (m.get("products") or [])][-3:]
+    shown_names = ", ".join(display_name(r._asdict(), lang) for r in candidates.itertuples()
+                            if int(r.product_id) in shown) or "none"
     prompt = (f"CUSTOMER PROFILE: {prof}\nPREVIOUS PURCHASES: {hist}\nDETECTED: {ctx}\n\n"
-              f"CANDIDATE PRODUCTS:\n{cand_lines}\n\nCONVERSATION SO FAR:\n{convo}\n\nCUSTOMER: {text}")
+              f"CANDIDATE PRODUCTS:\n{cand_lines}\n\nALREADY RECOMMENDED IN THIS CHAT: {shown_names}\n\n"
+              f"CONVERSATION SO FAR:\n{convo}\n\nCUSTOMER: {text}")
     client = gemini_client(api_key)
     # Newer Gemini models "think" before answering, which is slow and can cut the answer short.
     # Ask for no / little thinking; the first setting the model accepts is remembered, so retries
@@ -186,7 +209,7 @@ def ask_gemini(api_key, model, history, text, candidates, ctx, profile, orders, 
                 if chunk.text:
                     out += chunk.text
                     if placeholder is not None:
-                        placeholder.markdown(re.sub(IDS_LINE, "", out, flags=re.I | re.S) + " ▌")
+                        placeholder.markdown(strip_greeting(re.sub(IDS_LINE, "", out, flags=re.I | re.S)) + " ▌")
             st.session_state.ai_debug.append(f"{thinking or 'default'}: ok in {time.time() - t_try:.1f} s")
             if out.strip():
                 st.session_state.thinking_ok = idx
@@ -205,9 +228,11 @@ def ask_gemini(api_key, model, history, text, candidates, ctx, profile, orders, 
     ids = [int(x) for x in re.findall(r"\d+", m.group(1))] if m else []
     answer = re.sub(IDS_LINE, "", out, flags=re.I | re.S).strip()
     answer = re.sub(r"\(?product[_ ]id\s*\d+\)?\s*[:\-–—]?\s*", "", answer, flags=re.I)  # hide internal IDs
+    answer = strip_greeting(answer)
     valid = set(candidates["product_id"].astype(int))
     ids = [i for i in ids if i in valid]
-    if not ids:  # no ID line: find the candidate products the answer names
+    said_none = bool(m and m.group(1).strip().lower() == "none")
+    if not ids and not said_none:  # no ID line at all: find the candidate products the answer names
         low = answer.lower()
         ids = [int(r.product_id) for r in candidates.itertuples()
                if r.name.lower() in low or display_name(r._asdict(), lang).lower() in low]
