@@ -85,30 +85,64 @@ lang = st.session_state.lang
 
 
 # ================================================================== LOGIN (3 roles)
+def google_ready():
+    """Google sign-in is shown only when [auth.google] is set in secrets.toml (see README)."""
+    try:
+        return "google" in st.secrets.get("auth", {})
+    except Exception:
+        return False
+
+
+def start_session(u):
+    st.session_state.update(user=u, page=None, cart=[], messages=[], session_id=None, bought=[], handed_off=False)
+
+
 def login_page():
     top_bar("Smart beauty information system")
     with st.container(key="loginbox"):
         st.markdown(f'<img class="ami" src="{STATIC}ami_avatar.png" alt="Ami">'
                     f'<div class="ma-center"><h2 style="margin:0">{tr("login_title", lang)}</h2>'
                     f'<p class="ma-muted">{tr("login_sub", lang)}</p></div>', unsafe_allow_html=True)
-        with st.form("login"):
-            user = st.text_input(tr("username", lang), placeholder="customer")
-            pwd = st.text_input(tr("password", lang), type="password")
-            ok = st.form_submit_button(tr("login_btn", lang), type="primary", width="stretch")
-        if ok:
-            u = core.check_login(user, pwd)
-            if u:
-                st.session_state.update(user=u, page=None, cart=[], messages=[], session_id=None, bought=[],
-                                        handed_off=False)
-                st.rerun()
-            st.error(tr("login_bad", lang))
-        with st.expander(tr("demo_accounts", lang)):
-            st.markdown("| Role | Login | Password |\n|---|---|---|\n"
-                        "| Customer | `customer` | `customer123` |\n| Staff | `staff` | `staff123` |\n"
-                        "| Manager | `manager` | `manager123` |")
-            st.caption("Other customers: their e-mail (see the Users table) with the password customer123.")
+        if google_ready():
+            st.button(tr("google_btn", lang), icon=":material/account_circle:", width="stretch",
+                      on_click=st.login, args=("google",))
+            st.caption(f"<div class='ma-center'>{tr('or_email', lang)}</div>", unsafe_allow_html=True)
+        t_in, t_up = st.tabs([tr("login_title", lang), tr("signup_tab", lang)])
+        with t_in:
+            with st.form("login"):
+                user = st.text_input(tr("username", lang), placeholder="customer")
+                pwd = st.text_input(tr("password", lang), type="password")
+                ok = st.form_submit_button(tr("login_btn", lang), type="primary", width="stretch")
+            if ok:
+                u = core.check_login(user, pwd)
+                if u:
+                    start_session(u)
+                    st.rerun()
+                st.error(tr("login_bad", lang))
+            with st.expander(tr("demo_accounts", lang)):
+                st.markdown("| Role | Login | Password |\n|---|---|---|\n"
+                            "| Customer | `customer` | `customer123` |\n| Staff | `staff` | `staff123` |\n"
+                            "| Manager | `manager` | `manager123` |")
+                st.caption("Other customers: their e-mail (see the Users table) with the password customer123.")
+        with t_up:
+            cities = q("SELECT DISTINCT city FROM Customers ORDER BY city").city.tolist()
+            with st.form("signup"):
+                name = st.text_input(tr("f_fullname", lang))
+                email = st.text_input("E-mail", placeholder="name@mail.kz")
+                city = st.selectbox(tr("f_city", lang), cities, index=cities.index("Almaty") if "Almaty" in cities else 0)
+                p1 = st.text_input(tr("password", lang), type="password", help=tr("pwd_rule", lang))
+                ok2 = st.form_submit_button(tr("signup_btn", lang), type="primary", width="stretch")
+            if ok2:
+                u, err = core.register_customer(name, email, city, p1)
+                if u:
+                    start_session(u)
+                    st.session_state.page = "profile"  # first step: the skin profile for Ami
+                    st.rerun()
+                st.error(tr("signup_" + err, lang))
 
 
+if not st.session_state.user and google_ready() and getattr(st.user, "is_logged_in", False) and st.user.get("email"):
+    start_session(core.customer_from_google(st.user.email, st.user.get("name")))
 if not st.session_state.user:
     login_page()
     st.stop()
@@ -154,6 +188,8 @@ with st.sidebar:
     st.caption(f":material/person: {tr('signed_in', lang)}: **{user['display_name']}** · {tr('role_' + role, lang)}")
     if st.button(tr("logout", lang), icon=":material/logout:", width="stretch"):
         st.session_state.update(user=None, cart=[], messages=[], session_id=None, bought=[], handed_off=False)
+        if google_ready() and getattr(st.user, "is_logged_in", False):
+            st.logout()
         st.rerun()
     st.divider()
     key_default = os.environ.get("GEMINI_API_KEY", "")

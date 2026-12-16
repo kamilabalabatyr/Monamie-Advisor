@@ -5,6 +5,8 @@ CRM segments and promotions, user roles and the BI numbers.
 All screens in app.py call these functions, so data entered in one part shows up in the others.
 """
 import hashlib
+import re
+import secrets
 import math
 import os
 import sqlite3
@@ -63,6 +65,41 @@ def check_login(username, password):
     u = df.iloc[0].to_dict()
     h = hashlib.pbkdf2_hmac("sha256", password.encode(), u["salt"].encode(), 100_000).hex()
     return u if h == u["password_hash"] else None
+
+
+def _new_user(email, name, city, password):
+    """Creates a Customer and its customer login in one transaction. Returns the user row (dict)."""
+    salt = secrets.token_hex(8)
+    h = hashlib.pbkdf2_hmac("sha256", password.encode(), salt.encode(), 100_000).hex()
+    with conn() as c:
+        cid = c.execute("INSERT INTO Customers (name, phone, email, city, bonus_level) VALUES (?,?,?,?,?)",
+                        (name, "", email, city, "5%")).lastrowid
+        c.execute("INSERT INTO Users (username, role, customer_id, display_name, salt, password_hash) VALUES (?,?,?,?,?,?)",
+                  (email, "customer", cid, name, salt, h))
+    return q("SELECT * FROM Users WHERE username = ?", (email,)).iloc[0].to_dict()
+
+
+def register_customer(name, email, city, password):
+    """Sign-up for a new customer. Returns (user, None) or (None, reason): name, email, password or exists."""
+    name, email = (name or "").strip(), (email or "").strip().lower()
+    if len(name) < 2:
+        return None, "name"
+    if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[a-z]{2,}", email):
+        return None, "email"
+    if len(password or "") < 6:
+        return None, "password"
+    if len(q("SELECT 1 FROM Users WHERE lower(username) = ?", (email,))):
+        return None, "exists"
+    return _new_user(email, name, city, password), None
+
+
+def customer_from_google(email, name):
+    """Google sign-in: the customer with this e-mail, created on the first visit (no password is stored)."""
+    email = email.strip().lower()
+    df = q("SELECT * FROM Users WHERE lower(username) = ?", (email,))
+    if len(df):
+        return df.iloc[0].to_dict()
+    return _new_user(email, name or email.split("@")[0], "Almaty", secrets.token_hex(16))
 
 
 # ------------------------------------------------------------------ CRM: segments and promotions

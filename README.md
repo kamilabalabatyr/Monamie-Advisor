@@ -33,10 +33,38 @@ Data entered in one part shows up in all the others.
 | Manager | `manager` | `manager123` | Dashboard, customers and promotions, stock, orders, AI quality, SQL |
 
 22 more customer accounts: their e-mail from the `Users` table, password `customer123`.
+New customers can open an account on the **Create account** tab (name, e-mail, city, password) and then fill in
+their skin profile; with Google set up (below) they can also use **Continue with Google**.
 Passwords are stored only as salted PBKDF2 hashes.
 
 **Test payment:** card `4242 4242 4242 4242`, any expiry date and CVC, or "Kaspi QR (test)".
 No real money is taken and real card numbers are refused.
+
+### Public link (Streamlit Community Cloud)
+
+1. Sign in at https://share.streamlit.io with GitHub → **Create app** → repository `kamilabalabatyr/Monamie-Advisor`,
+   branch `main`, file `app.py`; in **Advanced settings** choose Python 3.12.
+2. In **Secrets** paste (top-level keys first, then the `[auth]` tables):
+   ```toml
+   GEMINI_API_KEY = "your Gemini key"
+
+   [auth]
+   redirect_uri = "https://<your-app>.streamlit.app/oauth2callback"
+   cookie_secret = "any long random string"
+
+   [auth.google]
+   client_id = "....apps.googleusercontent.com"
+   client_secret = "..."
+   server_metadata_url = "https://accounts.google.com/.well-known/openid-configuration"
+   ```
+   Without the `[auth]` part the site works as before, just without the Google button.
+3. **Google sign-in** (optional): in https://console.cloud.google.com create a project → *APIs & Services* →
+   *OAuth consent screen* (External, app name MonAmie, then **Publish app**) → *Credentials* → *Create
+   credentials* → *OAuth client ID* → *Web application*; add the redirect URI
+   `https://<your-app>.streamlit.app/oauth2callback` (and `http://localhost:8501/oauth2callback` for local tests).
+   Copy the client ID and secret into the secrets above. The first Google sign-in creates the customer.
+4. The cloud copy keeps new orders and accounts until the app restarts; **Reboot app** brings back the clean
+   `monamie.db` from GitHub. Product photos load from monamie.kz there.
 
 ## How to test it: the full story (about 5 minutes)
 
