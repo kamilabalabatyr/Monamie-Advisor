@@ -135,7 +135,7 @@ h1, h2, h3, .ma-serif {font-family: 'Cormorant Garamond', Georgia, serif !import
 
 /* phones: everything stacks into one column */
 @media (max-width: 640px) {
-  .block-container {padding-left: .8rem; padding-right: .8rem; padding-top: .6rem;}
+  .block-container {padding-left: .8rem; padding-right: .8rem; padding-top: 2.6rem;}
   .ma-hero {height: 230px; border-radius: 22px;}
   .ma-hero video {width: 100%; opacity: .5; -webkit-mask-image: none; mask-image: none;}
   .ma-hero .txt {left: 18px; max-width: 86%;}
